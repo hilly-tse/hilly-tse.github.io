@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilary Tse</title>
+<meta name="description" content="Hilary Tse — mechanical engineering student at McMaster University. Projects, photography and skateboarding.">
+<link rel="canonical" href="https://hilarytse.me/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hilary Tse">
+<meta property="og:title" content="Hilary Tse — Mechanical Engineering Portfolio">
+<meta property="og:description" content="Second-year mechanical engineering student at McMaster University. Gearboxes, drawing vehicles, cooling loops, film photography and skateboarding.">
+<meta property="og:url" content="https://hilarytse.me/">
+<meta property="og:image" content="https://hilarytse.me/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1D1D1B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Dela+Gothic+One&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, hand-made skate zine; confident but friendly.
+   IDEA: the site is a printed magazine — Issue 01 of "Hilary Tse", three spreads.
+   PICTURE: rough-cut block masthead, red duotone photo slots, a drawn gear on the cover.
+   COLOUR & TYPE: newsprint pink paper, street red, ink black, one sky-blue sticker accent;
+   Dela Gothic One masthead, Anton headlines, Space Mono body like a typewritten zine.
+   LAYOUT: magazine spreads on a 12-column grid; one spread shown at a time, routed by #hash. */
+:root{color-scheme:light;--paper:#EAE4DA;--red:#808BC5;--ink:#1D1D1B;--sky:#9ED6DF;--cream:#EAE4DA;--mustard:#EAC119;--lav:#808BC5;--pink:#EAA7C7;--tea:#245E55;--tang:#ED773C}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.6 "Space Mono",ui-monospace,monospace;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.28;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{margin:0;font-weight:400;line-height:1.02;text-wrap:balance}
+.disp{font-family:"Dela Gothic One","Anton",Impact,sans-serif;filter:url(#rough)}
+.cond{font-family:Anton,Impact,"Arial Narrow",sans-serif;letter-spacing:.01em}
+a{color:inherit}
+p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.spread{display:none}.spread.on{display:block;animation:in .45s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg>
+
+<style>
+.top{position:sticky;top:0;z-index:40;background:var(--ink);color:var(--cream)}
+.top .wrap{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;min-height:56px;padding-block:6px}
+.logo{font-family:"Dela Gothic One",sans-serif;font-size:20px;text-decoration:none;margin-right:auto;min-height:44px;display:inline-flex;align-items:center}.logo:focus-visible{outline:3px solid var(--tang);outline-offset:2px}
+.skip{position:fixed;left:12px;top:-60px;z-index:60;background:var(--tang);color:var(--ink);padding:12px 16px;font-weight:700}.skip:focus{top:12px}
+.issue{font-size:13px;opacity:.75}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{font-family:Anton,sans-serif;font-size:19px;text-decoration:none;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:2px}
+.nav a[aria-current=page]{background:var(--lav);color:var(--ink)}
+.nav a:hover{background:#ffffff1f}.nav a:focus-visible{outline:3px solid var(--tang);outline-offset:2px}
+@media(max-width:600px){.issue{display:none}.nav a{font-size:17px;padding:8px 10px}}
+@media(max-width:480px){.top .wrap{flex-wrap:nowrap;gap:4px}.nav{flex-wrap:nowrap;gap:0}.nav a{font-size:15.5px;padding:8px 7px}.logo{font-size:17px}}
+</style>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#cover">HT.</a>
+  <span class="issue">Issue 01 · Winter 2026</span>
+  <nav class="nav" aria-label="Sections">
+    <a href="#cover">Cover</a><a href="#work">The Work</a><a href="#off-hours">Off Hours</a><a href="#resume">Résumé</a>
+  </nav>
+</div></header>
+
+<main id="main" tabindex="-1">
+<!-- ============ COVER ============ -->
+<style>
+.cover{padding:clamp(20px,3vw,40px) 0 0}
+.mast{font-size:clamp(64px,8.6vw,128px);line-height:.86;letter-spacing:-.01em;color:var(--ink);margin:0 0 clamp(12px,2vw,24px)}
+@media(max-width:700px){.mast{font-size:clamp(48px,16.5vw,120px)}}@media(min-width:701px){.mast br.m{display:none}}
+.mast span{color:var(--red);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
+.cv{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,3vw,36px);align-items:stretch}
+.lines{display:flex;flex-direction:column;gap:14px}
+.line{border-top:3px solid var(--ink);padding-top:10px}
+.line b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,2.7vw,34px);line-height:1.02}
+.line small{font-size:13.5px}
+.line.red b{color:var(--tea)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;font:400 21px Anton,Impact,sans-serif;text-decoration:none;background:var(--ink);color:var(--paper);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--tang);transition:transform .15s,box-shadow .15s}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:4px 4px 0 var(--lav)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--tang)}.btn.ghost:hover{box-shadow:6px 6px 0 var(--lav)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn:focus-visible{outline:3px solid var(--tea);outline-offset:3px}
+.hero{position:relative;min-height:440px;background:var(--tea);overflow:hidden}
+.hero .portrait{position:absolute;inset:22px 22px 22px 30%}.hero .portrait img{object-position:center 30%}
+.gear{position:absolute;left:-14%;bottom:-16%;width:68%;color:var(--lav);animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}@keyframes unveil{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.cover .mast{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}.cover .hero{animation:unveil .9s .15s cubic-bezier(.6,0,.2,1) both}.cover .line{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}.cover .line:nth-child(2){animation-delay:.1s}.cover .line:nth-child(3){animation-delay:.2s}.cover .line:nth-child(4){animation-delay:.3s}.cover .ctas{animation:rise .6s .4s both}
+.sticker{position:absolute;top:22px;left:22px;background:var(--tang);color:var(--ink);font-family:Anton,sans-serif;font-size:22px;line-height:1.05;padding:12px 14px;transform:rotate(-6deg);max-width:170px;box-shadow:4px 4px 0 var(--ink)}
+.bar{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-top:18px;padding-bottom:28px;font-size:13px}
+.barcode{height:54px;width:150px;background:#fff;padding:6px 8px 16px;position:relative}
+.barcode i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 3px,var(--ink) 3px 4px,transparent 4px 7px,var(--ink) 7px 10px,transparent 10px 11px,var(--ink) 11px 12px,transparent 12px 15px)}
+.barcode::after{content:"0 12029 00001 7";position:absolute;bottom:1px;left:0;right:0;text-align:center;font-size:10px}
+@media(max-width:820px){.cv{grid-template-columns:1fr}.hero{order:-1;min-height:380px}}
+@media(max-width:600px){.hero .portrait{left:22px;right:30px;top:120px}.gear{width:80%}}
+
+/* photo slots — swap for <img> later */
+.slot{background:radial-gradient(circle,#0000002e 1.2px,transparent 1.6px) 0 0/7px 7px,linear-gradient(160deg,var(--pink),var(--red));display:grid;place-items:center;text-align:center;color:var(--cream);font-size:13px;padding:12px;overflow:hidden}
+.slot span{background:var(--ink);padding:4px 8px}
+.photo{margin:0;overflow:hidden;background:var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+</style>
+<section class="spread cover" id="cover" aria-label="Cover">
+  <div class="wrap">
+    <h1 class="mast disp">HILARY<br class="m"> <span>TSE</span></h1>
+    <div class="cv">
+      <div class="lines">
+        <div class="line red"><b>Mechanical engineering, McMaster '29</b><small>Second-year B.Eng. student based in Hamilton &amp; Toronto, ON.</small></div>
+        <div class="line"><b>The gearbox feature: 340 N·m, 20,000 RPM</b><small>Inside a clean-sheet EV gearbox for McMaster EcoCAR → <a href="#work">The Work</a></small></div>
+        <div class="line"><b>On cue: a drawing vehicle that hits its marks</b><small>One motor, one cam and full marks for accuracy → <a href="#work">The Work</a></small></div>
+        <div class="line red"><b>Off the clock: film, streets &amp; skateboards</b><small>Photography and skating → <a href="#off-hours">Off Hours</a></small></div>
+        <div class="ctas"><a class="btn" href="#work">See my work</a><a class="btn ghost" href="mailto:hilaryhctse@gmail.com">Email me</a></div>
+      </div>
+      <div class="hero">
+        <svg class="gear" viewBox="-110 -110 220 220" aria-hidden="true"><path id="gearPath" fill="currentColor" fill-rule="evenodd"/></svg>
+        <figure class="photo portrait"><img src="img/portrait.jpg" alt="Hilary Tse smiling in a canoe on a lake, holding a paddle" width="1000" height="1209"></figure>
+        <div class="sticker">Nice to meet you.</div>
+      </div>
+    </div>
+    <div class="bar"><span>Issue 01 · Mechanical design · Prototyping · Analysis</span><div class="barcode" aria-hidden="true"><i></i></div></div>
+  </div>
+
+  <style>
+  .letter{background:var(--pink);padding:clamp(28px,4vw,64px) 0;border-top:3px solid var(--ink)}
+  .lg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px)}
+  .kick{font-family:Anton,sans-serif;font-size:clamp(34px,4.4vw,52px);line-height:1.04;margin-bottom:18px}
+  .kick em{font-style:normal;color:var(--tea)}
+  .letter p{max-width:62ch}
+  .sign{font-family:"Dela Gothic One",sans-serif;font-size:22px;color:var(--tea)}
+  .box{border:3px solid var(--ink);background:var(--paper)}
+  .box h3{background:var(--ink);color:var(--cream);font-family:Anton,sans-serif;font-size:24px;padding:8px 14px}
+  .box dl{margin:0;padding:6px 14px 14px}
+  .box dt{font-weight:700;margin-top:10px}.box dd{margin:0;font-size:14px}
+  .contact{display:flex;flex-direction:column;gap:6px;padding:14px;font-size:14px}
+  .contact a{overflow-wrap:anywhere}
+  @media(max-width:820px){.lg{grid-template-columns:1fr}}
+  </style>
+  <div class="letter"><div class="wrap lg">
+    <div>
+      <p class="cond" style="font-size:18px;color:var(--ink);margin-bottom:6px">Editor's letter</p>
+      <h2 class="kick">Design it, build it, test it, <em>make it better.</em> Then do it again.</h2>
+      <p>Hi, I'm Hilary. I'm a second-year mechanical engineering student at McMaster University, graduating in 2029. I'm passionate about making things that accomplish real goals, and I'm most at home in mechanical design: the space where a part has to carry a load, survive its environment and still be something you'd want to look at.</p>
+      <p>Right now that means designing a rear-drive gearbox for McMaster EcoCAR, a payload structure for a stratospheric experiment with McMaster Advanced Space Systems, and, last summer, building test hardware and validating driver-assist algorithms at the McMaster Automotive Resource Centre.</p>
+      <p>This site is my zine. Flip to <a href="#work">The Work</a> for the engineering, or <a href="#off-hours">Off Hours</a> for my photography and skateboarding.</p>
+      <p class="sign">— Hilary</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="box"><h3>The toolkit</h3><dl id="skills"></dl></div>
+      <div class="box"><h3>Get in touch</h3><div class="contact">
+        <span>Email: <a href="mailto:hilaryhctse@gmail.com">hilaryhctse@gmail.com</a></span>
+        <span>LinkedIn: <a href="https://www.linkedin.com/in/hilary-tse-b6a430286">linkedin.com/in/hilary-tse-b6a430286</a></span>
+        <span>GitHub: <a href="https://github.com/hilly-tse">github.com/hilly-tse</a></span>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ THE WORK ============ -->
+<style>
+.workhead{background:var(--red);color:var(--ink);padding:clamp(28px,4vw,56px) 0 clamp(20px,3vw,40px)}
+.workhead h2{font-size:clamp(72px,14vw,190px);line-height:.85;color:var(--ink)}
+.workhead h2 span{color:var(--cream)}
+.workhead p{max-width:60ch;margin-top:16px}
+.feat{padding:clamp(28px,4vw,56px) 0;border-bottom:3px solid var(--ink)}
+.feat:nth-child(even){background:var(--pink)}
+.fg{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(20px,3.5vw,48px);align-items:start}
+.feat:nth-child(even) .fg>.pic{order:2}
+.pic{position:relative}
+.pic .slot{aspect-ratio:4/3}
+.pattern{margin:0;background:var(--paper);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:clamp(40px,6vw,64px) clamp(16px,3vw,32px) 18px}
+.track{position:relative;display:flex;padding-left:14px}
+.start{position:absolute;left:0;top:-30px;font-size:12.5px}
+.track::before{content:"";position:absolute;left:0;top:23px;width:14px;height:14px;border-radius:50%;background:var(--tang);border:2px solid var(--ink);z-index:1}
+.seg{display:flex;flex-direction:column;align-items:center;border-left:1.5px solid var(--ink);padding-top:2px}
+.seg:last-child{border-right:1.5px solid var(--ink)}
+.seg .kind{font-size:12.5px;color:#4a4a46;height:18px;white-space:nowrap}
+.seg i{display:block;width:100%;height:4px;margin:10px 0 14px;background:repeating-linear-gradient(90deg,var(--lav) 0 6px,transparent 6px 12px)}
+.seg.on i{height:9px;margin:7px 0 11px;background:var(--ink);border-radius:5px;transform-origin:left;transform:scaleX(0);animation:draw .7s linear forwards}
+.seg b{font-size:14px;white-space:nowrap}
+.seg.gone{border-right-style:dashed!important}.seg.gone i{opacity:.45}.seg.gone b,.seg.gone .kind{color:#6b6b66}.seg.on b{color:var(--tea)}
+.pattern figcaption{font-size:12.5px;text-align:center;margin-top:22px}
+@keyframes draw{to{transform:scaleX(1)}}
+@media(max-width:600px){.pattern{overflow-x:auto}.track{min-width:540px}.pattern figcaption{position:sticky;left:0;max-width:calc(100vw - 80px)}}
+.one{margin:0}.one img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;box-shadow:6px 6px 0 var(--ink)}.one figcaption{font-size:12.5px;margin-top:10px;text-align:center}
+.feat.wide .fg{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center}
+.bigvid{margin:0;display:flex;flex-direction:column;align-items:center}
+.bigvid video{display:block;height:min(78vh,720px);width:auto;max-width:100%;aspect-ratio:9/16;object-fit:cover;box-shadow:8px 8px 0 var(--ink);background:var(--ink)}
+@media(min-width:821px){.feat.wide.land .fg{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.bigvid>img{display:block;width:100%;height:auto;box-shadow:8px 8px 0 var(--ink)}
+.bigvid figcaption,.trio figcaption{font-size:12.5px;line-height:1.35;margin-top:10px;align-self:stretch}
+.feat.wide .fg>.pic{order:2}.bigvid figcaption{text-align:center}
+.trio{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:clamp(16px,2.5vw,28px);margin-top:clamp(28px,4vw,48px)}
+.trio figure{margin:0}.trio.duo{max-width:900px;margin-inline:auto}.trio.solo{max-width:380px;margin-inline:auto}
+.trio.match{display:flex;align-items:flex-start}
+.trio.stack{max-width:960px;margin-inline:auto;grid-template-columns:1fr!important}.trio.stack+.trio.stack{margin-top:clamp(20px,3vw,32px)}
+@media(max-width:820px){.trio.match{flex-direction:column}.trio.match figure{flex:none!important;width:100%}.trio.match figure:first-child{max-width:380px;align-self:center}}
+@media(min-width:821px){.feat.wide.left .fg>.pic{order:0}.feat.wide.left.land .fg{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.side{margin:clamp(22px,3vw,34px) 0 0;position:relative}.side img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;box-shadow:6px 6px 0 var(--ink)}.side figcaption{font-size:12.5px;text-align:center;margin-top:10px}.trio .fit img{object-fit:contain;background:linear-gradient(#b4c0d6,#d6e0ef)}
+.trio video,.trio img{display:block;width:100%;aspect-ratio:var(--ar,1/1);object-fit:cover;box-shadow:6px 6px 0 var(--ink);background:#c9cfe0}
+.proto{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,3.5vw,48px);align-items:center;margin-top:clamp(32px,4.5vw,56px);padding-top:clamp(24px,3vw,36px);border-top:3px dashed var(--ink)}
+.proto figure{margin:0}.proto img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;box-shadow:6px 6px 0 var(--ink);transform:rotate(-1.5deg)}
+.proto h4{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(26px,3vw,36px);margin:0 0 10px}
+.proto p{max-width:58ch;margin:0}
+@media(min-width:821px){.feat.land .proto{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}.feat.land .proto img{aspect-ratio:auto;transform:rotate(-1deg)}
+@media(max-width:820px){.feat.wide .fg{grid-template-columns:1fr}.feat.wide .fg>.pic{order:0}.bigvid video{height:auto;width:100%;max-height:none}.trio{grid-template-columns:1fr 1fr!important}.trio figure:last-child:nth-child(odd){grid-column:1/-1}.proto{grid-template-columns:1fr}}
+.stats:empty{display:none}
+.tag{position:absolute;top:-12px;left:-8px;background:var(--tang);color:var(--ink);font-family:Anton,sans-serif;font-size:18px;padding:4px 12px;transform:rotate(-3deg)}
+.meta{font-size:13.5px;color:var(--tea);font-weight:700;margin-bottom:6px}
+.feat h3{font-family:Anton,sans-serif;font-size:clamp(34px,4.2vw,52px);margin-bottom:14px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 18px}
+.stat{background:var(--red);color:var(--ink);padding:8px 12px;line-height:1.1}
+.stat b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:30px;white-space:nowrap}
+.stat small{font-size:12.5px}
+.stat:nth-child(3n+2){background:var(--tea);color:var(--paper)}.stat:nth-child(3n){background:var(--tang);color:var(--ink)}
+.feat ul{margin:0 0 14px;padding-left:1.1em}.feat li{margin-bottom:6px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.tools li{border:2px solid var(--ink);padding:2px 8px;font-size:13px;margin:0}
+@media(max-width:820px){.fg{grid-template-columns:1fr}.feat:nth-child(even) .fg>.pic{order:0}}
+</style>
+<section class="spread" id="work" aria-label="The Work">
+  <div class="workhead"><div class="wrap">
+    <h2 class="disp">THE<br><span>WORK</span></h2>
+    <p>Gearboxes, cooling loops and a pet feeder. Team builds and my own projects, 2026.</p>
+  </div></div>
+  <div id="features"></div>
+</section>
+
+<!-- ============ OFF HOURS ============ -->
+<style>
+.off{background:var(--red);padding-top:clamp(28px,4vw,56px);overflow:hidden}
+.off h2{font-size:clamp(46px,9.6vw,150px);line-height:.9;color:var(--ink);padding:.04em .12em .04em 0;overflow-wrap:normal}
+.off h2 span{color:var(--paper)}
+.row{padding:clamp(28px,4vw,52px) 0}
+.rowhead{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(16px,4vw,56px);align-items:start}
+.rowhead h3{font-family:Anton,sans-serif;font-size:clamp(38px,5vw,60px);line-height:1}
+.rowhead h3 small{display:block;font:700 14px "Space Mono",monospace;margin-top:8px}
+.lede{font-size:16.5px;max-width:60ch;margin:0 0 12px}
+.cue{font-weight:700;margin:0}
+.ig{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:8px 16px;background:var(--ink);color:var(--paper);font:700 14.5px "Space Mono",monospace;text-decoration:none;box-shadow:4px 4px 0 var(--tang)}
+.ig:hover{background:var(--tea)}.ig:focus-visible{outline:3px solid var(--tang);outline-offset:3px}
+.f3{position:absolute;z-index:200;left:max(4vw,16px);top:-6px;background:var(--pink);color:var(--ink);font-family:Anton,sans-serif;font-size:21px;line-height:1.05;padding:10px 14px;transform:rotate(-5deg);box-shadow:4px 4px 0 var(--ink);text-align:center;pointer-events:none}
+.f3 small{display:block;font:700 11.5px "Space Mono",monospace}
+.skate{background:var(--pink);border-top:3px solid var(--ink)}
+.skgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3vw,36px);margin-top:clamp(22px,3vw,36px)}
+.sk{margin:0}.sk.wide{grid-column:1/-1}
+.sk img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;box-shadow:7px 7px 0 var(--ink)}
+.sk.wide img{aspect-ratio:auto}
+.sk.tall img{aspect-ratio:4/5;object-position:center 30%}
+.off h2.skh{font-size:clamp(42px,8vw,118px);margin-bottom:clamp(20px,3vw,36px)}
+.mac{background:var(--tea);color:var(--paper)}.mac .skgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.mac .sk:nth-child(4){transform:rotate(-1deg)}.mac .ig{box-shadow:4px 4px 0 var(--pink)}
+.sk:nth-child(2){transform:rotate(-1.2deg)}.sk:nth-child(3){transform:rotate(1.2deg) translateY(14px)}
+.sk figcaption{font-family:Anton,sans-serif;font-size:clamp(20px,2.2vw,26px);margin-top:12px}
+@media(max-width:760px){.rowhead{grid-template-columns:1fr}.skgrid,.mac .skgrid{grid-template-columns:1fr}.sk:nth-child(n),.mac .sk:nth-child(n){transform:none}}
+/* cover-flow roll */
+.roll{position:relative;margin-top:clamp(20px,3vw,36px)}
+.flow{display:flex;align-items:center;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 50%;scrollbar-width:none;cursor:grab;outline:none}
+.flow::-webkit-scrollbar{display:none}
+.flow.drag{scroll-snap-type:none;cursor:grabbing}
+.flow figure{flex:0 0 auto;margin:0 -7vw;scroll-snap-align:center;position:relative;transform-origin:center;will-change:transform}
+.flow img{display:block;height:clamp(260px,56vh,520px);width:auto;max-width:78vw;object-fit:cover;box-shadow:8px 8px 0 var(--ink);user-select:none;-webkit-user-drag:none;pointer-events:none}
+.flow figure.cur{cursor:zoom-in}
+.flow:focus-visible figure.cur img{outline:4px solid var(--tang);outline-offset:4px}
+.capbar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:6px}
+.capbar b{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3vw,34px);color:var(--ink)}
+.capbar span{font-size:13.5px}
+.hint{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;transition:opacity .4s}
+.hint i{font-style:normal;display:inline-block;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(8px)}}
+.hint.gone{opacity:0}
+.lb{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh}
+.lb::backdrop{background:#1d1d1be8}
+.lb img{display:block;max-width:94vw;max-height:84vh;width:auto;height:auto}
+.lb p{color:var(--paper);margin:10px 0 0;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.lb button{font:700 16px "Space Mono",monospace;background:var(--pink);border:0;padding:10px 14px;min-height:44px;cursor:pointer}
+@media(max-width:760px){.intro{grid-template-columns:1fr}.flow figure{margin:0 -12vw}.flow img{width:76vw;height:auto;max-width:none;max-height:62vh}}
+</style>
+<section class="spread off" id="off-hours" aria-label="Off Hours">
+  <div class="wrap">
+    <h2 class="disp">OFF <span>HOURS</span></h2>
+  </div>
+  <div class="row">
+  <div class="wrap rowhead">
+    <h3>Photography</h3>
+    <div>
+      <p class="lede">I have a passion for film photography. It's how I slow down: I like to notice the little things around me and capture precious moments that would otherwise go undocumented. I love exploring new places, spending time at parks and sharing stories with locals.</p>
+      <p class="cue">Scroll through the reel below to see some of my favourite frames.</p>
+      <a class="ig" href="https://www.instagram.com/hils.lib/">More on Instagram: @hils.lib →</a>
+    </div>
+  </div>
+  <div class="roll">
+    <div class="f3">Shot on a<br>Nikon F3<small>35mm film</small></div>
+    <div class="flow" id="flow" tabindex="0" aria-label="Photo roll. Scroll sideways or use the arrow keys to flip through."></div>
+    <div class="wrap capbar"><b id="cap"></b><span class="hint" id="hint">Scroll sideways to flip through the roll <i>→</i></span><span id="count"></span></div>
+  </div>
+  </div>
+  <div class="row skate">
+    <div class="wrap">
+      <h2 class="disp skh">SKATEBOARDING</h2>
+      <div class="rowhead">
+        <h3>Queer Skate Toronto<small>Volunteer</small></h3>
+        <p class="lede">I love skateboarding, and it's where I've found my community. I volunteer with Queer Skate Toronto, a non-profit organization that hosts skate events where we teach people how to skate and create a welcoming space in a scene that can feel really intimidating. Sharing my passion for skateboarding with others is my favourite part.</p>
+      </div>
+      <div class="skgrid">
+        <figure class="sk wide"><img src="img/qst-group.jpg" alt="A big Queer Skate Toronto group photo at a skate park, everyone cheering" width="1430" height="842" loading="lazy"><figcaption>Group Photo</figcaption></figure>
+        <figure class="sk"><img src="img/celebration.jpg" alt="Two skaters jumping and holding hands while a friend cheers" width="990" height="668" loading="lazy"><figcaption>Celebration</figcaption></figure>
+        <figure class="sk"><img src="img/helping-hand.jpg" alt="A volunteer steadying a new skater on their board at a skate park" width="1800" height="1200" loading="lazy"><figcaption>Giving a Helping Hand</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <div class="row skate mac">
+    <div class="wrap">
+      <div class="rowhead">
+        <h3>McMaster Skateboarding Club<small>Co-founder</small></h3>
+        <div>
+          <p class="lede">Moving to university made me miss the community I'd helped build in Toronto, so I co-founded a skateboarding club at McMaster University to connect skaters across campus. We collaborate with local skate shops and creatives to create a welcoming and fun environment for everyone. My favourite part is meeting other people who share my passion, as well as helping others get into skating.</p>
+          <a class="ig" href="https://www.instagram.com/mcmasterskateboarding/">Follow the club: @mcmasterskateboarding →</a>
+        </div>
+      </div>
+      <div class="skgrid">
+        <figure class="sk wide"><img src="img/mac-group.jpg" alt="The McMaster skateboarding club group photo at a skate park at night" width="1600" height="1200" loading="lazy"><figcaption>The Mac Crew</figcaption></figure>
+        <figure class="sk tall"><img src="img/mac-winner.jpg" alt="A skater holding up prize wheels and a sticker" width="900" height="1600" loading="lazy"><figcaption>Contest Winners</figcaption></figure>
+        <figure class="sk tall"><img src="img/mac-dj.jpg" alt="A student DJing on a Pioneer controller outdoors at night while a friend watches" width="1600" height="1200" loading="lazy" style="object-position:48% center"><figcaption>Live DJ</figcaption></figure>
+        <figure class="sk tall"><img src="img/mac-winners.jpg" alt="Three skaters showing off their contest prizes" width="1200" height="1600" loading="lazy"><figcaption>Contest Winners</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <dialog class="lb" id="lb"><img id="lbImg" alt=""><p><span id="lbCap"></span><button id="lbClose">Close</button></p></dialog>
+</section>
+
+<!-- ============ RESUME ============ -->
+<style>
+.cv-sec{padding:clamp(28px,4vw,56px) 0 clamp(40px,5vw,72px)}
+.cvhead{display:flex;justify-content:space-between;align-items:end;gap:16px 24px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,32px)}
+.cvhead h2{font-size:clamp(56px,10vw,140px);line-height:.88;padding-right:.1em}
+.cvhead h2 span{color:var(--red);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
+.sheet{background:#fbf8f3;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.sheet aside{background:var(--pink);padding:clamp(20px,3vw,32px);border-right:3px solid var(--ink)}
+.sheet .mainc{padding:clamp(20px,3vw,36px)}
+.sheet h3{font-family:Anton,sans-serif;font-weight:400;font-size:26px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--ink)}
+.sheet section+section,.sheet .blk+.blk{margin-top:28px}
+.ent+.ent{margin-top:22px}
+.ent h4{font-family:Anton,sans-serif;font-weight:400;font-size:22px;margin:0;line-height:1.1}
+.ent .who{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:13.5px;color:var(--tea);font-weight:700;margin:4px 0 8px}
+.ent .who span:last-child{white-space:nowrap}
+.ent ul{margin:0;padding-left:1.1em;font-size:14.5px}.ent li{margin-bottom:5px}
+.kv dt{font-weight:700;margin-top:12px;font-size:14px}.kv dd{margin:2px 0 0;font-size:14px}
+.contactlist{list-style:none;padding:0;margin:0;font-size:14px}.contactlist li{margin-bottom:6px;overflow-wrap:anywhere}
+@media(max-width:820px){.sheet{grid-template-columns:1fr}.sheet aside{border-right:0;border-bottom:3px solid var(--ink)}}
+</style>
+<section class="spread cv-sec" id="resume" aria-label="Résumé">
+  <div class="wrap">
+    <div class="cvhead">
+      <h2 class="disp">RÉSU<span>MÉ</span></h2>
+      <div class="ctas"><a class="btn" href="Hilary_Tse_Resume.pdf" target="_blank" rel="noopener">Download PDF</a><a class="btn ghost" href="mailto:hilaryhctse@gmail.com">Email me</a></div>
+    </div>
+    <div class="sheet">
+      <aside>
+        <div class="blk"><h3>Contact</h3><ul class="contactlist">
+          <li>Toronto, ON</li>
+          <li><a href="mailto:hilaryhctse@gmail.com">hilaryhctse@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/hilary-tse-b6a430286">linkedin.com/in/hilary-tse-b6a430286</a></li>
+        </ul></div>
+        <div class="blk"><h3>Education</h3><div class="ent">
+          <h4>McMaster University</h4>
+          <div class="who"><span>B.Eng., Mechanical Engineering</span><span>Expected April 2029</span></div>
+          <ul><li>Relevant coursework: Statics and Mechanics of Materials, Kinetics and Dynamics, Manufacturing Engineering, Thermodynamics</li></ul>
+        </div></div>
+        <div class="blk"><h3>Technical Skills</h3><dl class="kv">
+          <dt>Mechanical Design</dt><dd>SolidWorks (part, assembly, simulation), Autodesk Inventor, Siemens NX, mechanical integration and packaging, engineering drawings with GD&amp;T</dd>
+          <dt>Analysis and Simulation</dt><dd>KISSsoft, FEA (stress, displacement, deformation), MATLAB/Simulink, VI-CarRealTime (Linux), Python, Microsoft Office (Excel)</dd>
+          <dt>Testing and Validation</dt><dd>Driving scenario simulation, ADAS/LKA algorithm validation, data acquisition and post-processing, technical documentation, design reviews</dd>
+          <dt>Prototyping and Fabrication</dt><dd>3D printing, mechanical assembly, machining, Arduino/servo actuator integration, pipe threading and fitting</dd>
+        </dl></div>
+      </aside>
+      <div class="mainc">
+        <section><h3>Experience</h3>
+          <div class="ent"><h4>McMaster EcoCAR</h4><div class="who"><span>Vehicle Hardware Integration Mechanical Team Member · Hamilton, ON</span><span>Aug 2026 – Present</span></div><ul>
+            <li>Designing a clean-sheet rear-drive gearbox for a Chevrolet Blazer EV motor swap rated for 340 N·m and 20,000 RPM, packaging gears, shafts and bearings into a full Siemens NX assembly</li>
+            <li>Optimizing gear geometry in KISSsoft to meet tooth root (SF 1.45), pitting (SH 1.03) and scuffing (2.2) safety targets at 90 °C oil, and validating gear and housing stress and deflection with Ansys FEA</li></ul></div>
+          <div class="ent"><h4>McMaster Advanced Space Systems (MASS)</h4><div class="who"><span>Mechanical Team Member · Hamilton, ON</span><span>May 2026 – Present</span></div><ul>
+            <li>Designing a thermally tolerant, vibration-resistant payload structure in SolidWorks for a stratospheric optical experiment measuring atmospheric turbulence through light scintillation</li>
+            <li>Sizing the structure and selecting materials for flight conditions, including temperature swings, low pressure, and launch vibration</li>
+            <li>Developing test plans and FMEA-based risk assessments for payload qualification, identifying failure modes across thermal, vibration, and low-pressure flight conditions</li></ul></div>
+          <div class="ent"><h4>McMaster Automotive Resource Centre (MARC)</h4><div class="who"><span>Undergraduate Research Assistant · Hamilton, ON</span><span>May 2026 – Aug 2026</span></div><ul>
+            <li>Tested and validated LKA and ADAS algorithms in MATLAB and Simulink across 10+ simulated driving scenarios on a VI-Grade driving simulator for the MARCdrive autonomous driving project</li>
+            <li>Post-processed simulator and bench data to compare algorithm response against expected vehicle behaviour, flagging failure cases and documenting results for the research group</li>
+            <li>Designed and assembled a pressurized cooling loop for a back-to-back dynamometer test fixture, sizing the system to a 93.75 kW heat load and 83 L/min flow capacity</li></ul></div>
+        </section>
+        <section><h3>Technical Projects</h3>
+          <div class="ent"><h4>Top Dog, Automatic Pet Food Dispenser</h4><div class="who"><span>Autodesk Inventor, Arduino</span><span>Feb 2026 – Apr 2026</span></div><ul>
+            <li>Engineered an automatic pet food dispenser for people with low dexterity, using an Arduino-controlled servo motor to automate portioning and dispensing</li>
+            <li>Fabricated a custom PLA and TPU housing with 3D printing, tuning part geometry for manufacturability and a jam-free dispensing path</li>
+            <li>Placed top 6 of 300+ teams in a course-wide design competition and presented to clients and industry leaders</li></ul></div>
+          <div class="ent"><h4>Climbing Hangboard, Load-Optimized Training Board</h4><div class="who"><span>SolidWorks, FEA</span><span>Aug 2026</span></div><ul>
+            <li>Re-engineered a rock climbing hangboard in SolidWorks, using FEA to evaluate stress and deformation and optimize the design for a 300 lb downward load</li>
+            <li>Iterated on grip geometry and mounting points to keep peak stress within material limits while keeping the board simple to fabricate</li></ul></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<style>
+.foot{background:var(--ink);color:var(--cream);padding:28px 0;font-size:13.5px}
+.foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot b{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:18px}
+</style>
+<footer class="foot"><div class="wrap">
+  <b>HILARY TSE</b>
+  <span>hilaryhctse@gmail.com · Hamilton / Toronto, ON</span>
+  <span>Issue 01 · © 2026</span>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const skills=[
+ ['Mechanical design','SolidWorks (part, assembly, simulation), Siemens NX, Autodesk Inventor, GD&T drawings, mechanical integration & packaging'],
+ ['Analysis & simulation','FEA, KISSsoft, MATLAB/Simulink, VI-CarRealTime, Python, Excel'],
+ ['Testing & validation','ADAS/LKA validation, driving-scenario simulation, data acquisition & post-processing, FMEA, design reviews'],
+ ['Prototyping & fabrication','3D printing (PLA, TPU), machining, mechanical assembly, Arduino & servo integration, pipe threading & fitting']
+];
+document.getElementById('skills').innerHTML=skills.map(([t,d])=>`<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('');
+
+const feats=[
+ {tag:'Team build',meta:'McMaster EcoCAR · Aug 2026 – present',title:'A clean-sheet gearbox for an EV motor swap',
+  stats:[['340 N·m','rated torque'],['20,000','RPM rated'],['SF 1.45','tooth root safety'],['SH 1.03','pitting safety'],['2.2','scuffing safety'],['90 °C','oil temperature']],
+  pts:['A rear-drive gearbox for a Chevrolet Blazer EV motor swap, designed from a clean sheet.','Optimized the gear geometry and bearing selection in KISSsoft to meet the safety factors above. Currently running Ansys FEA to check gear and housing stress and deflection.'],
+  tools:['Siemens NX','KISSsoft','Ansys FEA'],pic:'Gearbox CAD render',img:{src:'img/gearbox-kisssoft.jpg',cap:'The Gearbox in KISSsoft (Work in Progress)',a:'KISSsoft model of the two-stage helical gearbox: blue helical gears on shafts with yellow bearings'}},
+ {tag:'Course Project',meta:'Course design project · Sept – Dec 2026',title:'A drawing vehicle built light and compact',
+  stats:[['1 motor','drives the wheels and the cam rotation']],
+  pts:['The task: design a vehicle optimized for weight and size that draws the pattern shown on the left.','A single motor powers the rear-wheel drive and turns a cam that lifts and drops the pen. An Arduino, a 6 V battery pack and a limit switch control the run.','I wrote the Arduino code, designed the chassis with a teammate, and designed the wheels and tires, printing the tires in TPU for friction.'],
+  tools:['Autodesk Inventor','Arduino code','Chassis design','3D printing'],pattern:1,land:1,left:1,
+  side:{i:'img/robot-final.jpg',cap:'The Final Vehicle',a:'The final drawing vehicle with a stacked Arduino and battery pack, a dragon-shaped cable holder and white TPU tires, sitting on its drawn line'},
+  rows:[
+   [{v:'media/robot-run.mp4',poster:'media/robot-run.jpg',cap:'The Vehicle Drawing the Pattern (sped up 3×)',a:'Top-down video of the vehicle driving down a sheet of paper and drawing lines',ar:'16/9',st:1}],
+   [{i:'img/robot-accuracy.jpg',cap:'Drawing Accuracy: Completed the Pattern Within the Target Zones for Full Marks',a:'Test sheet with drawn lines passing through the Line 1 and Line 2 target zone boxes',ar:'1800/875',st:1}],
+   [{i:'img/robot-cad-iso.jpg',cap:'Full Isometric View',a:'CAD render of the full vehicle in isometric view',ar:'4/3'},
+    {i:'img/robot-cad-side.jpg',cap:'Side View: Cam and Worm Gear',a:'Side-view CAD render showing the cam, worm gear and pen mechanism',ar:'4/3'},
+    {i:'img/robot-cad-top.jpg',cap:'Top View',a:'Top-view CAD render of the vehicle',ar:'4/3'}]
+  ],
+  proto:{i:'img/robot-proto.jpg',a:'The first prototype of the drawing vehicle, longer, with the battery pack and Arduino laid out in a row',title:'Prototype',
+   text:'The cam profile was not accurate and the design was too long. We iterated by adjusting the cam profile and stacking the battery pack and Arduino to shorten the vehicle.'}},
+ {tag:'Hands-on Build',meta:'McMaster Automotive Resource Centre · May – Aug 2026',title:'Building a cooling loop for a dyno test fixture',
+  stats:[['93.75 kW','heat load'],['83 L/min','flow capacity']],
+  pts:['A pressurized cooling loop for a back-to-back dynamometer test fixture, sized for a 93.75 kW heat load and 83 L/min of flow.','I laid out the loop so it is easy to maintain and can be taken apart quickly if something goes wrong.','Cut and threaded the pipes and assembled the loop by hand, and designed mounts to secure the pipes to the test table.'],
+  tools:['Pipe cutting & threading','Mechanical assembly','Mount design'],land:1,
+  media:[
+   {i:'img/cool-final.jpg',cap:'The Installed Loop (Half of the Loop Mounted)',a:'The finished cooling loop mounted on a wall: black steel pipes, valves, a flow meter, pressure gauge and thermocouple, with the layout sketched in marker behind it'},
+   {i:'img/cool-mount.jpg',cap:'Custom Pipe Mount',a:'A black mount clamping a pipe tee and digital pressure gauge to the test table frame',pos:'center 55%'},
+   {i:'img/cool-marking.jpg',cap:'Marking the Layout',a:'Hilary marking pipe positions against a layout drawn on the wall, with a level on the manifold',pos:'center 45%'}
+  ],
+  proto:{i:'img/cool-initial.jpg',a:'The first cooling loop layout assembled and laid out on the shop floor',title:'Initial Design',
+   text:'Our first layout was difficult to assemble. For the final version we added unions, so sections of the loop can be connected and taken apart easily for maintenance.'}},
+ {tag:'Design in Action',meta:'Course design competition · Feb – Apr 2026',title:'Top Dog: an automatic pet food dispenser',
+  stats:[['Top 6','of 300+ teams']],
+  pts:['An automatic pet food dispenser designed for people with low dexterity. A large button mounts on the wall: one press and the motor turns a paddle wheel that dispenses a portion of food.','I handled the CAD, as well as the Arduino code and wiring for the button and servo.','Magnetic fasteners let the housing come apart easily for cleaning. The housing was 3D printed in PLA and TPU, with the geometry tuned for a jam-free dispensing path.','Presented to clients and industry leaders at the First Year Engineering Design Showcase.'],
+  tools:['Autodesk Inventor','Arduino code & wiring','3D printing'],
+  media:[
+   {v:'media/topdog-demo.mp4',poster:'media/topdog-demo.jpg',cap:'Press to Dispense',a:'Video of a hand pressing the wall button and the dispenser releasing food into a dish',tall:1},
+   {i:'img/topdog-final.jpg',cap:'The Finished Dispenser',a:'The teal and blue Top Dog dispenser with a clear hopper of food, a dog logo display, and the large Top Dog push button'},
+   {i:'img/topdog-circuit.jpg',cap:'Electronic Prototyping',a:'An Arduino Uno on a breadboard wired to a push button and a continuous-rotation servo'},
+   {i:'img/topdog-wheel.jpg',cap:'Paddle Wheel',a:'An orange six-spoke paddle wheel inside the teal housing below the food chute, with magnets around the rim'},
+   {i:'img/topdog-showcase.jpg',cap:'Showcase Day',a:'Hilary and three teammates standing beside the McMaster First Year Engineering Design Showcase banner',pos:'center 62%'}
+  ]},
+ {tag:'Design in Action',meta:'Team design project · Quanser Q-Arm',title:'An adaptive end-effector for a robot arm',
+  stats:[],
+  pts:['The task: design an end-effector for a Quanser Q-Arm that could pick up objects of different shapes and sizes and place them in a packaging area.','I was in charge of the CAD. A rack-and-pinion mechanism drives the two arms open and closed, and a ball-and-socket joint at each contact pad lets the grip adjust to the contact angle.','We filled the pads with air-dry clay for extra friction, and coded the arm in Python.'],
+  tools:['Autodesk Inventor (parts & assemblies)','Python','3D printing'],
+  media:[
+   {v:'media/qarm-demo.mp4',poster:'media/qarm-demo.jpg',cap:'The Q-Arm sorting objects (sped up 4×)',a:'Video of the robot arm picking up a sponge, bottle and chess piece and placing them in a basket',tall:1},
+   {v:'media/gripper-anim.mp4',poster:'media/gripper-anim.jpg',cap:'Inventor animation: the rack and pinion opening the grip',a:'CAD animation of the gripper arms sliding open and closed'},
+   {i:'img/ball-socket.jpg',cap:'Ball-and-socket contact pad',a:'CAD render of a round contact pad on a ball-and-socket joint'},
+   {i:'img/qarm-print.jpg',sq:1,cap:'The printed end-effector, clay-filled pads',a:'3D-printed gripper with a blue pinion gear, orange rack and two round pads'}
+  ],
+  proto:{i:'img/qarm-proto1.jpg',a:'First prototype of the gripper with long zig-zag arms, a blue pinion and a black rack',
+   title:'Prototype',
+   text:"We tried zig-zag arms, hoping the shape would help the grip accommodate objects of different shapes, but it made no real difference and only added weight. The tolerances in the rack-and-pinion housing were also too tight, so friction kept the mechanism from moving smoothly. For the final design I shortened the arms to a single curve to cut weight and adjusted the clearance so everything runs freely."}}
+];
+const patternFig=()=>{const segs=[[12,0],[10,1],[10,0],[25,1],[34,2]];let d=0;
+ const cells=segs.map(([len,on])=>{const c=`<div class="seg${on==1?' on':on==2?' gone':''}" style="flex:${len}"><span class="kind">${on==1?'line':on==2?'off the page →':'no line'}</span><i style="animation-delay:${d}s"></i><b>${len} cm</b></div>`;d+=len/45;return c}).join('');
+ return `<figure class="pattern" role="img" aria-label="The required pattern: 12 cm with no line, 10 cm of line, 10 cm with no line, 25 cm of line, then 34 cm with no line as the vehicle drives off the page, 91 cm in total"><div class="track">${cells}</div><figcaption>The Pattern</figcaption></figure>`};
+const medium=m=>m.v?`<video src="${esc(m.v)}" poster="${esc(m.poster)}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(m.a)}"></video>`:`<img src="${esc(m.i)}" alt="${esc(m.a)}" loading="lazy"${m.pos?` style="object-position:${esc(m.pos)}"`:''}>`;
+const body=f=>`<div><p class="meta">${esc(f.meta)}</p><h3>${esc(f.title)}</h3>
+ <div class="stats">${f.stats.map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><small>${esc(s)}</small></div>`).join('')}</div>
+ <ul>${f.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+ <ul class="tools">${f.tools.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`;
+document.getElementById('features').innerHTML=feats.map(f=>(f.media||f.rows)?`<article class="feat wide${f.land?' land':''}${f.left?' left':''}"><div class="wrap">
+ <div class="fg"><div class="pic">${f.pattern?patternFig()+(f.side?`<figure class="side">${medium(f.side)}<div class="tag">${esc(f.tag)}</div><figcaption>${esc(f.side.cap)}</figcaption></figure>`:''):`<figure class="bigvid">${medium(f.media[0])}<figcaption>${esc(f.media[0].cap)}</figcaption></figure>`}${f.side?'':`<div class="tag">${esc(f.tag)}</div>`}</div>${body(f)}</div>
+ ${(f.rows||[f.media.slice(1)]).map(r=>`<div class="trio${r.some(m=>m.st)?' stack':r.some(m=>m.fr)?' match':r.length==2?' duo':r.length==1?' solo':''}" style="--n:${r.length}">${r.map(m=>`<figure class="${m.fit?'fit':''}" style="${m.ar?`--ar:${m.ar};`:''}${m.fr?`flex:${m.fr}`:''}">${medium(m)}<figcaption>${esc(m.cap)}</figcaption></figure>`).join('')}</div>`).join('')}
+ ${f.proto?`<div class="proto"><figure>${medium(f.proto)}</figure><div><h4>${esc(f.proto.title)}</h4><p>${esc(f.proto.text)}</p></div></div>`:''}
+</div></article>`:`<article class="feat"><div class="wrap fg">
+ <div class="pic">${f.pattern?patternFig():f.img?`<figure class="one"><img src="${esc(f.img.src)}" alt="${esc(f.img.a)}" loading="lazy"><figcaption>${esc(f.img.cap)}</figcaption></figure>`:`<figure class="slot" style="margin:0"><span>${esc(f.pic)} goes here</span></figure>`}<div class="tag">${esc(f.tag)}</div></div>${body(f)}</div></article>`).join('');
+
+const shots=[
+ ['kids-camera','Brother Bonding','Two kids at the skate park, one taking a photo',1],
+ ['scooter-flip','Flare','A scooter rider flipping over a ramp',1],
+ ['bubbles','Bubbles','A woman blowing bubbles in the park',0],
+ ['puppy','New Friend','A man in a cap hugging a border collie puppy',1],
+ ['kickflip','Kickflip','A skater mid-kickflip in the street in front of a pharmacy sign',1],
+ ['friends-walking','My Friends','Three friends walking down a city sidewalk, one rolling on a skateboard',1],
+ ['street-session','Street Session','A crowd of skaters watching from the curb',1],
+ ['garage-co','Between Runs','A skater resting against a painted ramp',0],
+ ['christie-pits-rail','Scooter','A scooter rider grinding a rail at Christie Pits',1],
+ ['kendama','Toronto Kendama Club','A man playing kendama by a picnic table',1],
+ ['gull','Harbourfront','A gull standing on a mooring post by the lake',0],
+ ['forest-light','Sunlight','Sun through autumn trees over a stream',0]
+];
+const flow=document.getElementById('flow'),cap=document.getElementById('cap'),count=document.getElementById('count'),hint=document.getElementById('hint');
+flow.innerHTML=shots.map(([f,c,a,l],i)=>`<figure data-i="${i}"><img src="img/${esc(f)}.jpg" alt="${esc(a)}" width="${l?1600:1060}" height="${l?1061:1600}" ${i>3?'loading="lazy"':''}></figure>`).join('');
+const figs=[...flow.children];let cur=0;
+const center=i=>{const f=figs[i];return f.offsetLeft+f.offsetWidth/2-flow.clientWidth/2};
+const go=(i,smooth=true)=>{i=Math.max(0,Math.min(figs.length-1,i));flow.scrollTo({left:center(i),behavior:smooth?'smooth':'auto'})};
+let raf=0;
+const paint=()=>{raf=0;const mid=flow.scrollLeft+flow.clientWidth/2;let best=0,bd=1e9;
+ figs.forEach((f,i)=>{const c=f.offsetLeft+f.offsetWidth/2,d=(c-mid)/(flow.clientWidth*.32),a=Math.min(Math.abs(d),3);
+  if(Math.abs(c-mid)<bd){bd=Math.abs(c-mid);best=i}
+  f.style.transform=`scale(${1-Math.min(a,2)*.2}) rotate(${Math.max(-1,Math.min(1,d))*3}deg)`;
+  f.style.zIndex=String(100-Math.round(a*10));f.style.opacity=String(a>2.6?0:1-a*.12);f.style.filter=a>.5?`brightness(${1-a*.12})`:'none'});
+ figs.forEach((f,i)=>f.classList.toggle('cur',i===best));
+ if(best!==cur||!cap.textContent){cur=best;cap.textContent=shots[cur][1];count.textContent=(cur+1)+' of '+shots.length}};
+const ask=()=>{if(!raf)raf=requestAnimationFrame(paint)};
+let moved=false;
+flow.addEventListener('scroll',()=>{ask();if(!moved&&flow.scrollLeft>Math.abs(center(0))+20){moved=true;hint.classList.add('gone')}},{passive:true});
+new ResizeObserver(()=>{go(cur,false);paint()}).observe(flow);
+const reset=()=>{go(0,false);paint()};
+requestAnimationFrame(reset);
+flow.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}if(e.key==='Enter')openLb(cur)});
+// mouse wheel: vertical wheel flips the roll until an end is reached
+flow.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;const dir=Math.sign(e.deltaY);if((dir<0&&cur===0)||(dir>0&&cur===figs.length-1))return;e.preventDefault();if(!flow._w){flow._w=1;go(cur+dir);setTimeout(()=>flow._w=0,380)}},{passive:false});
+// drag with mouse
+let dx=null,sl=0,dragged=false;
+flow.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dx=e.clientX;sl=flow.scrollLeft;dragged=false;flow.classList.add('drag')});
+addEventListener('pointermove',e=>{if(dx===null)return;const m=e.clientX-dx;if(Math.abs(m)>4)dragged=true;flow.scrollLeft=sl-m});
+addEventListener('pointerup',()=>{if(dx===null)return;dx=null;flow.classList.remove('drag');go(cur)});
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+const openLb=i=>{const [f,c,a]=shots[i];lbImg.src='img/'+f+'.jpg';lbImg.alt=a;lbCap.textContent=c;try{lb.showModal()}catch(_){lb.setAttribute('open','')}};
+flow.addEventListener('click',e=>{if(dragged){dragged=false;return}const f=e.target.closest('figure');if(!f)return;const i=+f.dataset.i;if(i===cur)openLb(i);else go(i)});
+document.getElementById('lbClose').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+window.addEventListener('hashchange',()=>{if(location.hash==='#off-hours')requestAnimationFrame(reset)});
+
+// gear: outer teeth + hub hole
+const N=14,ro=100,ri=84,hole=34;let d='';
+for(let i=0;i<N;i++){const a=i/N*2*Math.PI,t=Math.PI/N;
+ const pts=[[ri,a-t*.55],[ro,a-t*.3],[ro,a+t*.3],[ri,a+t*.55]];
+ pts.forEach(([r,an],j)=>{d+=(i===0&&j===0?'M':'L')+(r*Math.cos(an)).toFixed(1)+' '+(r*Math.sin(an)).toFixed(1)});}
+d+='Z M'+hole+' 0 A'+hole+' '+hole+' 0 1 0 '+(-hole)+' 0 A'+hole+' '+hole+' 0 1 0 '+hole+' 0Z';
+document.getElementById('gearPath').setAttribute('d',d);
+
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video[autoplay]').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
+const ids=['cover','work','off-hours','resume'];
+const show=()=>{const h=location.hash.slice(1);const id=ids.includes(h)?h:'cover';
+ ids.forEach(x=>document.getElementById(x).classList.toggle('on',x===id));
+ document.querySelectorAll('.nav a').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(h){window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0))}};
+window.addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
