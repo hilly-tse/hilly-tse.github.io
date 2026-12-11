@@ -45,7 +45,7 @@ p{margin:0 0 1em}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg>
 
 <style>
-.top{position:sticky;top:0;z-index:40;background:var(--ink);color:var(--cream)}
+.top{position:sticky;top:0;z-index:55;background:var(--ink);color:var(--cream)}
 .top .wrap{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;min-height:56px;padding-block:6px}
 .logo{font-family:"Dela Gothic One",sans-serif;font-size:20px;text-decoration:none;margin-right:auto;min-height:44px;display:inline-flex;align-items:center}.logo:focus-visible{outline:3px solid var(--tang);outline-offset:2px}
 .skip{position:fixed;left:12px;top:-60px;z-index:60;background:var(--tang);color:var(--ink);padding:12px 16px;font-weight:700}.skip:focus{top:12px}
@@ -111,8 +111,8 @@ p{margin:0 0 1em}
     <div class="cv">
       <div class="lines">
         <div class="line red"><b>Mechanical engineering, McMaster '29</b><small>Second-year B.Eng. student based in Hamilton &amp; Toronto, ON.</small></div>
-        <div class="line"><b>The gearbox feature: 340 N·m, 20,000 RPM</b><small>Inside a clean-sheet EV gearbox for McMaster EcoCAR → <a href="#work">The Work</a></small></div>
-        <div class="line"><b>On cue: a drawing vehicle that hits its marks</b><small>One motor, one cam and full marks for accuracy → <a href="#work">The Work</a></small></div>
+        <div class="line"><b>The gearbox feature: 340 N·m, 20,000 RPM</b><small>Inside a clean-sheet EV gearbox for McMaster EcoCAR → <a href="#work-gearbox">Read it</a></small></div>
+        <div class="line"><b>On cue: a drawing vehicle that hits its marks</b><small>One motor, one cam and full marks for accuracy → <a href="#work-drawing-vehicle">Read it</a></small></div>
         <div class="line red"><b>Off the clock: film, streets &amp; skateboards</b><small>Photography and skating → <a href="#off-hours">Off Hours</a></small></div>
         <div class="ctas"><a class="btn" href="#work">See my work</a><a class="btn ghost" href="mailto:hilaryhctse@gmail.com">Email me</a></div>
       </div>
@@ -154,7 +154,6 @@ p{margin:0 0 1em}
       <div class="box"><h3>Get in touch</h3><div class="contact">
         <span>Email: <a href="mailto:hilaryhctse@gmail.com">hilaryhctse@gmail.com</a></span>
         <span>LinkedIn: <a href="https://www.linkedin.com/in/hilary-tse-b6a430286">linkedin.com/in/hilary-tse-b6a430286</a></span>
-        <span>GitHub: <a href="https://github.com/hilly-tse">github.com/hilly-tse</a></span>
       </div></div>
     </div>
   </div></div>
@@ -172,6 +171,32 @@ p{margin:0 0 1em}
 .feat:nth-child(even) .fg>.pic{order:2}
 .pic{position:relative}
 .pic .slot{aspect-ratio:4/3}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;--g:clamp(22px,3vw,36px);gap:var(--g);padding:clamp(32px,4vw,56px) 0 clamp(48px,6vw,80px)}
+.card{flex:0 0 calc((100% - 2*var(--g))/3);display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:#fbf8f3;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);position:relative;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}.card:active{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+.card:focus-visible{outline:3px solid var(--tang);outline-offset:4px}
+.cimg{display:block;aspect-ratio:4/3;overflow:hidden;border-bottom:3px solid var(--ink);background:var(--ink)}
+.cimg img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}.card:hover .cimg img{transform:scale(1.03)}
+.cimg.fit{background:#fff}.cimg.fit img{object-fit:contain;padding:10px}
+.ctag{position:absolute;top:-12px;left:-8px;background:var(--tang);color:var(--ink);font-family:Anton,sans-serif;font-size:16px;padding:3px 10px;transform:rotate(-3deg);border:2px solid var(--ink)}
+.cmeta{font-size:12.5px;color:var(--tea);font-weight:700;margin:14px 16px 2px}
+.cname{font-family:Anton,sans-serif;font-size:clamp(28px,2.6vw,34px);line-height:1.02;margin:0 16px}
+.ctitle{font-size:14px;margin:6px 16px 0;flex:1}
+.cgo{font-weight:700;font-size:14px;margin:14px 16px 16px;text-decoration:underline;text-underline-offset:3px}
+.card:nth-child(3n+2) .ctag{background:var(--pink)}.card:nth-child(3n) .ctag{background:var(--red)}
+@media(max-width:900px){.card{flex-basis:calc((100% - var(--g))/2)}}
+@media(max-width:560px){.card{flex-basis:100%}}
+.proj{display:none}.proj.on{display:block}
+.feat.proj{background:var(--paper);border-bottom:0;padding-top:0}
+#work.detail .grid{display:none}
+.backrow{padding-top:clamp(18px,2.5vw,28px);padding-bottom:22px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.pager{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-top:clamp(32px,4vw,52px);padding-top:20px;border-top:3px solid var(--ink)}
+.pager a{display:flex;flex-direction:column;min-height:44px;justify-content:center;text-decoration:none;font-family:Anton,sans-serif;font-size:clamp(20px,2.2vw,26px)}
+.pager a small{font:700 12.5px "Space Mono",monospace}
+.pager .mid{font:700 14px "Space Mono",monospace;text-decoration:underline;text-underline-offset:3px}
+.pager .nx{text-align:right;align-items:flex-end}
+.pager a:hover{color:var(--tea)}
 .pattern{margin:0;background:var(--paper);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:clamp(40px,6vw,64px) clamp(16px,3vw,32px) 18px}
 .track{position:relative;display:flex;padding-left:14px}
 .start{position:absolute;left:0;top:-30px;font-size:12.5px}
@@ -206,6 +231,48 @@ p{margin:0 0 1em}
 .proto figure{margin:0}.proto img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;box-shadow:6px 6px 0 var(--ink);transform:rotate(-1.5deg)}
 .proto h4{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(26px,3vw,36px);margin:0 0 10px}
 .proto p{max-width:58ch;margin:0}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:clamp(28px,4vw,48px)}
+.notes>div{background:#fbf8f3;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:clamp(16px,2.5vw,24px)}
+.notes>div:nth-child(2){background:var(--pink)}
+.matrix{display:grid;grid-template-columns:1fr;gap:16px;margin-top:clamp(32px,4.5vw,56px);padding-top:clamp(24px,3vw,36px);border-top:3px dashed var(--ink)}
+.matrix h4{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.05;margin:0 0 10px}.matrix p{margin:0}
+.matrix table{width:100%;table-layout:fixed;border-collapse:collapse;background:#fbf8f3;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);font-size:15px}
+.matrix th,.matrix td{padding:10px 12px;border:1.5px solid var(--ink);text-align:left}
+.matrix thead th{background:var(--ink);color:var(--paper);font-family:Anton,sans-serif;font-weight:400;font-size:17px;border-color:#444}
+.matrix .n{text-align:center}.matrix th,.matrix td{overflow-wrap:anywhere;hyphens:auto}.matrix thead th{line-height:1.15}.matrix thead th:first-child{width:24%}.matrix thead th:nth-child(2){width:11%}@media(max-width:600px){.matrix thead th{hyphens:none;overflow-wrap:normal;font-size:13px!important}.matrix thead th:first-child{width:25%}.matrix thead th:nth-child(2){width:16%}.matrix tbody th{font-size:12px}}.matrix .mx-text .jots{max-width:70ch}.matrix .wt{background:var(--lav);font-weight:700}
+.matrix tbody th{font-weight:700}
+.matrix tfoot th,.matrix tfoot td{font-family:Anton,sans-serif;font-weight:400;font-size:20px;border-top:3px solid var(--ink)}
+.matrix td.win{background:#d7ebe7;font-weight:700}.matrix thead th.win{background:var(--tea);color:var(--paper)}.matrix tfoot td.win{background:var(--tea);color:var(--paper)}
+.matrix .scroll{padding:0 8px 10px 0}
+@media(max-width:600px){.matrix table{font-size:13px}.matrix th,.matrix td{padding:8px 6px}.matrix thead th{font-size:14px}.matrix tfoot th,.matrix tfoot td{font-size:17px}}
+.notes h4{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,2.6vw,30px);margin:0 0 8px}
+.notes p{margin:0}
+.mind{margin-top:clamp(32px,4.5vw,56px);padding-top:clamp(24px,3vw,36px);border-top:3px dashed var(--ink)}
+.mind h4{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.05;margin:0 0 18px}
+.scan{margin:0 auto;max-width:620px}.scan img{display:block;width:100%;height:auto;background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.mmap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);grid-template-rows:auto auto auto;gap:44px 40px;position:relative;padding:0 0 70px 46px}
+.mlines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:0;pointer-events:none}
+.mlines path,.mlines line{fill:none;stroke:var(--ink);stroke-width:2.5}
+.mcore{grid-column:2;grid-row:2;align-self:center;position:relative;z-index:2;background:var(--ink);color:var(--paper);border-radius:50%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12%;box-shadow:6px 6px 0 var(--tang)}
+.mcore b{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(22px,2.4vw,30px);line-height:1.05}.mcore small{font-size:12.5px;margin-top:8px;opacity:.85}
+.mbr{position:relative;z-index:1;background:#fbf8f3;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:14px 16px;align-self:start}
+.p-tl{grid-column:1;grid-row:1}.p-tr{grid-column:3;grid-row:1}.p-r{grid-column:3;grid-row:2;align-self:center}.p-bl{grid-column:1;grid-row:3}.p-br{grid-column:3;grid-row:3}
+.mbr h5{font-family:Anton,sans-serif;font-weight:400;font-size:22px;margin:0 0 8px;display:inline-block;background:var(--lav);padding:2px 10px;border:2px solid var(--ink)}
+.p-tr h5{background:var(--pink)}.p-bl h5{background:var(--tang)}.p-br h5{background:var(--tea);color:var(--paper)}
+.mbr ul{margin:0;padding:0;list-style:none;font-size:14.5px}.mbr li{padding:3px 0 3px 22px;position:relative;color:#55534e}
+.mbr li::before{content:'–';position:absolute;left:4px}.mbr li.ok{color:var(--ink);font-weight:700}.mbr li.ok::before{content:'✓';color:var(--tea)}
+@media(max-width:820px){.mmap{grid-template-columns:1fr 1fr;padding:0;gap:18px}.mlines{display:none}.mcore{grid-column:1/-1;grid-row:auto;border-radius:24px;aspect-ratio:auto;padding:22px}.mbr{grid-column:auto!important;grid-row:auto!important}}
+@media(max-width:560px){.mmap{grid-template-columns:1fr}}
+.mkey{font-size:13px;margin:14px 0 0}.tick{color:var(--tea);font-weight:700}
+@media(max-width:820px){.mmap{grid-template-columns:1fr 1fr}.mcore{grid-column:1/-1;grid-row:auto;border-radius:24px;aspect-ratio:auto;padding:22px}.mbr:nth-child(n){grid-column:auto;grid-row:auto;max-width:none}.mbr:nth-child(6){grid-column:1/-1}}
+@media(max-width:560px){.mmap{grid-template-columns:1fr}}
+.notes>div.withimg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:center;grid-column:1/-1}
+.notes>div.withimg img{display:block;width:100%;border:2px solid var(--ink);background:#dfe6f0}
+.nimgs.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.nimgs.two img{aspect-ratio:3/4;object-fit:cover}.nimgs.two img:first-child{object-fit:contain}
+@media(min-width:601px){.notes>div.withimg:has(.two){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+@media(max-width:600px){.notes>div.withimg{grid-template-columns:1fr}}
+.jots{margin:0;padding:0;list-style:none}.jots li{position:relative;padding-left:22px;margin-bottom:8px;line-height:1.5}.jots li::before{content:'';position:absolute;left:2px;top:.62em;width:9px;height:9px;background:var(--tang);border:1.5px solid var(--ink);transform:rotate(45deg)}.jots b{font-weight:700}
+@media(max-width:820px){.notes{grid-template-columns:1fr}}
 @media(min-width:821px){.feat.land .proto{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}.feat.land .proto img{aspect-ratio:auto;transform:rotate(-1deg)}
 @media(max-width:820px){.feat.wide .fg{grid-template-columns:1fr}.feat.wide .fg>.pic{order:0}.bigvid video{height:auto;width:100%;max-height:none}.trio{grid-template-columns:1fr 1fr!important}.trio figure:last-child:nth-child(odd){grid-column:1/-1}.proto{grid-template-columns:1fr}}
 .stats:empty{display:none}
@@ -225,8 +292,9 @@ p{margin:0 0 1em}
 <section class="spread" id="work" aria-label="The Work">
   <div class="workhead"><div class="wrap">
     <h2 class="disp">THE<br><span>WORK</span></h2>
-    <p>Gearboxes, cooling loops and a pet feeder. Team builds and my own projects, 2026.</p>
+    <p>Gearboxes, cooling loops and a pet feeder: team builds and my own projects, 2026. Pick one to read the full story.</p>
   </div></div>
+  <div class="wrap"><div class="grid" id="projects"></div></div>
   <div id="features"></div>
 </section>
 
@@ -251,8 +319,9 @@ p{margin:0 0 1em}
 .sk img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;box-shadow:7px 7px 0 var(--ink)}
 .sk.wide img{aspect-ratio:auto}
 .sk.tall img{aspect-ratio:4/5;object-position:center 30%}
-.off h2.skh{font-size:clamp(42px,8vw,118px);margin-bottom:clamp(20px,3vw,36px)}
-.mac{background:var(--tea);color:var(--paper)}.mac .skgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.mac .sk:nth-child(4){transform:rotate(-1deg)}.mac .ig{box-shadow:4px 4px 0 var(--pink)}
+.skvid{margin:0 auto clamp(32px,4vw,52px);max-width:900px;transform:rotate(-.6deg)}.skvid video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--ink);box-shadow:8px 8px 0 var(--ink)}.skvid figcaption{font-family:Anton,sans-serif;font-size:clamp(20px,2.2vw,26px);margin-top:12px;text-align:center}
+.off h2.skh{font-size:clamp(30px,6.2vw,88px);margin-bottom:clamp(20px,3vw,36px)}
+.mac{background:var(--tea);color:var(--paper)}.mac .skgrid{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.sk.vid video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--ink);box-shadow:7px 7px 0 var(--ink)}.mac .sk.tall img{aspect-ratio:8/9}.mac .ig{box-shadow:4px 4px 0 var(--pink)}
 .sk:nth-child(2){transform:rotate(-1.2deg)}.sk:nth-child(3){transform:rotate(1.2deg) translateY(14px)}
 .sk figcaption{font-family:Anton,sans-serif;font-size:clamp(20px,2.2vw,26px);margin-top:12px}
 @media(max-width:760px){.rowhead{grid-template-columns:1fr}.skgrid,.mac .skgrid{grid-template-columns:1fr}.sk:nth-child(n),.mac .sk:nth-child(n){transform:none}}
@@ -323,8 +392,7 @@ p{margin:0 0 1em}
       </div>
       <div class="skgrid">
         <figure class="sk wide"><img src="img/mac-group.jpg" alt="The McMaster skateboarding club group photo at a skate park at night" width="1600" height="1200" loading="lazy"><figcaption>The Mac Crew</figcaption></figure>
-        <figure class="sk tall"><img src="img/mac-winner.jpg" alt="A skater holding up prize wheels and a sticker" width="900" height="1600" loading="lazy"><figcaption>Contest Winners</figcaption></figure>
-        <figure class="sk tall"><img src="img/mac-dj.jpg" alt="A student DJing on a Pioneer controller outdoors at night while a friend watches" width="1600" height="1200" loading="lazy" style="object-position:48% center"><figcaption>Live DJ</figcaption></figure>
+        <figure class="sk vid"><video src="media/skate-session.mp4" poster="media/skate-session.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video of Hilary skating at an indoor skate park"></video><figcaption>Session at the Park</figcaption></figure>
         <figure class="sk tall"><img src="img/mac-winners.jpg" alt="Three skaters showing off their contest prizes" width="1200" height="1600" loading="lazy"><figcaption>Contest Winners</figcaption></figure>
       </div>
     </div>
@@ -338,6 +406,8 @@ p{margin:0 0 1em}
 .cvhead{display:flex;justify-content:space-between;align-items:end;gap:16px 24px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,32px)}
 .cvhead h2{font-size:clamp(56px,10vw,140px);line-height:.88;padding-right:.1em}
 .cvhead h2 span{color:var(--red);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
+.pdfpage{position:relative;z-index:51;margin:0 auto;max-width:700px;background:#fff;box-shadow:0 1px 3px #0003,0 8px 28px #0002}.pdfpage img{display:block;width:100%;height:auto}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sheet{background:#fbf8f3;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
 .sheet aside{background:var(--pink);padding:clamp(20px,3vw,32px);border-right:3px solid var(--ink)}
 .sheet .mainc{padding:clamp(20px,3vw,36px)}
@@ -358,12 +428,14 @@ p{margin:0 0 1em}
       <h2 class="disp">RÉSU<span>MÉ</span></h2>
       <div class="ctas"><a class="btn" href="Hilary_Tse_Resume.pdf" target="_blank" rel="noopener">Download PDF</a><a class="btn ghost" href="mailto:hilaryhctse@gmail.com">Email me</a></div>
     </div>
-    <div class="sheet">
+    <figure class="pdfpage"><img src="img/resume-page.png" alt="Hilary Tse’s résumé. The full text follows for screen readers, or download the PDF." width="1700" height="2200"></figure>
+    <div class="sheet sr">
       <aside>
         <div class="blk"><h3>Contact</h3><ul class="contactlist">
           <li>Toronto, ON</li>
           <li><a href="mailto:hilaryhctse@gmail.com">hilaryhctse@gmail.com</a></li>
           <li><a href="https://www.linkedin.com/in/hilary-tse-b6a430286">linkedin.com/in/hilary-tse-b6a430286</a></li>
+          <li><a href="https://hilarytse.me">hilarytse.me</a></li>
         </ul></div>
         <div class="blk"><h3>Education</h3><div class="ent">
           <h4>McMaster University</h4>
@@ -379,26 +451,26 @@ p{margin:0 0 1em}
       </aside>
       <div class="mainc">
         <section><h3>Experience</h3>
-          <div class="ent"><h4>McMaster EcoCAR</h4><div class="who"><span>Vehicle Hardware Integration Mechanical Team Member · Hamilton, ON</span><span>Aug 2026 – Present</span></div><ul>
-            <li>Designing a clean-sheet rear-drive gearbox for a Chevrolet Blazer EV motor swap rated for 340 N·m and 20,000 RPM, packaging gears, shafts and bearings into a full Siemens NX assembly</li>
-            <li>Optimizing gear geometry in KISSsoft to meet tooth root (SF 1.45), pitting (SH 1.03) and scuffing (2.2) safety targets at 90 °C oil, and validating gear and housing stress and deflection with Ansys FEA</li></ul></div>
-          <div class="ent"><h4>McMaster Advanced Space Systems (MASS)</h4><div class="who"><span>Mechanical Team Member · Hamilton, ON</span><span>May 2026 – Present</span></div><ul>
-            <li>Designing a thermally tolerant, vibration-resistant payload structure in SolidWorks for a stratospheric optical experiment measuring atmospheric turbulence through light scintillation</li>
-            <li>Sizing the structure and selecting materials for flight conditions, including temperature swings, low pressure, and launch vibration</li>
-            <li>Developing test plans and FMEA-based risk assessments for payload qualification, identifying failure modes across thermal, vibration, and low-pressure flight conditions</li></ul></div>
           <div class="ent"><h4>McMaster Automotive Resource Centre (MARC)</h4><div class="who"><span>Undergraduate Research Assistant · Hamilton, ON</span><span>May 2026 – Aug 2026</span></div><ul>
             <li>Tested and validated LKA and ADAS algorithms in MATLAB and Simulink across 10+ simulated driving scenarios on a VI-Grade driving simulator for the MARCdrive autonomous driving project</li>
             <li>Post-processed simulator and bench data to compare algorithm response against expected vehicle behaviour, flagging failure cases and documenting results for the research group</li>
             <li>Designed and assembled a pressurized cooling loop for a back-to-back dynamometer test fixture, sizing the system to a 93.75 kW heat load and 83 L/min flow capacity</li></ul></div>
+          <div class="ent"><h4>McMaster EcoCAR</h4><div class="who"><span>Vehicle Hardware Integration Mechanical Team Member · Hamilton, ON</span><span>Aug 2026 – Present</span></div><ul>
+            <li>Designing a clean-sheet rear-drive gearbox for a Chevrolet Blazer EV motor swap rated for 340 N·m and 20,000 RPM</li>
+            <li>Optimizing gear geometry in KISSsoft to meet tooth root (SF 1.45), pitting (SH 1.03) and scuffing (&gt; 2.2) safety targets at 90 °C oil, and validating gear and housing stress and deflection with Ansys FEA</li></ul></div>
+          <div class="ent"><h4>McMaster Advanced Space Systems (MASS)</h4><div class="who"><span>Mechanical Team Member · Hamilton, ON</span><span>May 2026 – Present</span></div><ul>
+            <li>Selected silicone foam as the payload’s shock and vibration isolation through two weighted decision matrices, comparing 5 damping concepts and 6 foam materials across criteria including damping, temperature resistance and low-pressure performance</li>
+            <li>Developed test plans, identifying failure modes across thermal, vibration, and low-pressure flight conditions</li>
+            <li>Sizing the structure and selecting materials for flight conditions, including temperature swings, low pressure, and launch vibration</li></ul></div>
         </section>
         <section><h3>Technical Projects</h3>
-          <div class="ent"><h4>Top Dog, Automatic Pet Food Dispenser</h4><div class="who"><span>Autodesk Inventor, Arduino</span><span>Feb 2026 – Apr 2026</span></div><ul>
+          <div class="ent"><h4>Pattern-Drawing Vehicle</h4><div class="who"><span>Autodesk Inventor, Arduino, 3D Printing</span><span>Sept 2026 – Dec 2026</span></div><ul>
+            <li>Designed a compact vehicle optimized for weight and size, using a single motor and worm gear drivetrain to power the rear axle and rotate a cam that lifts and drops the pen</li>
+            <li>Wrote the Arduino code controlling the run with a 6V battery pack and limit switch, co-designed the chassis and designed TPU-printed wheels and tires for traction</li></ul></div>
+          <div class="ent"><h4>Top Dog, Automatic Pet Food Dispenser</h4><div class="who"><span>Autodesk Inventor, Arduino, 3D Printing</span><span>Feb 2026 – Apr 2026</span></div><ul>
             <li>Engineered an automatic pet food dispenser for people with low dexterity, using an Arduino-controlled servo motor to automate portioning and dispensing</li>
             <li>Fabricated a custom PLA and TPU housing with 3D printing, tuning part geometry for manufacturability and a jam-free dispensing path</li>
             <li>Placed top 6 of 300+ teams in a course-wide design competition and presented to clients and industry leaders</li></ul></div>
-          <div class="ent"><h4>Climbing Hangboard, Load-Optimized Training Board</h4><div class="who"><span>SolidWorks, FEA</span><span>Aug 2026</span></div><ul>
-            <li>Re-engineered a rock climbing hangboard in SolidWorks, using FEA to evaluate stress and deformation and optimize the design for a 300 lb downward load</li>
-            <li>Iterated on grip geometry and mounting points to keep peak stress within material limits while keeping the board simple to fabricate</li></ul></div>
         </section>
       </div>
     </div>
@@ -431,13 +503,13 @@ const skills=[
 document.getElementById('skills').innerHTML=skills.map(([t,d])=>`<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('');
 
 const feats=[
- {tag:'Team build',meta:'McMaster EcoCAR · Aug 2026 – present',title:'A clean-sheet gearbox for an EV motor swap',
+ {tag:'Team build',slug:'work-gearbox',name:'EV Gearbox',thumb:'img/gearbox-kisssoft.jpg',fit:'contain',meta:'McMaster EcoCAR · Aug 2026 – present',title:'A clean-sheet gearbox for an EV motor swap',
   stats:[['340 N·m','rated torque'],['20,000','RPM rated'],['SF 1.45','tooth root safety'],['SH 1.03','pitting safety'],['2.2','scuffing safety'],['90 °C','oil temperature']],
-  pts:['A rear-drive gearbox for a Chevrolet Blazer EV motor swap, designed from a clean sheet.','Optimized the gear geometry and bearing selection in KISSsoft to meet the safety factors above. Currently running Ansys FEA to check gear and housing stress and deflection.'],
+  pts:['Goal/Task: design a clean-sheet rear-drive gearbox for a Chevrolet Blazer EV motor swap','My role: gear geometry and bearing selection in KISSsoft','Met every safety factor above','Now: Ansys FEA on gear and housing stress and deflection'],
   tools:['Siemens NX','KISSsoft','Ansys FEA'],pic:'Gearbox CAD render',img:{src:'img/gearbox-kisssoft.jpg',cap:'The Gearbox in KISSsoft (Work in Progress)',a:'KISSsoft model of the two-stage helical gearbox: blue helical gears on shafts with yellow bearings'}},
- {tag:'Course Project',meta:'Course design project · Sept – Dec 2026',title:'A drawing vehicle built light and compact',
+ {tag:'Course Project',slug:'work-drawing-vehicle',name:'Drawing Vehicle',thumb:'img/robot-final.jpg',fit:'',meta:'Course design project · Sept – Dec 2026',title:'A drawing vehicle built light and compact',
   stats:[['1 motor','drives the wheels and the cam rotation']],
-  pts:['The task: design a vehicle optimized for weight and size that draws the pattern shown on the left.','A single motor powers the rear-wheel drive and turns a cam that lifts and drops the pen. An Arduino, a 6 V battery pack and a limit switch control the run.','I wrote the Arduino code, designed the chassis with a teammate, and designed the wheels and tires, printing the tires in TPU for friction.'],
+  pts:['Goal/Task: build the lightest, most compact vehicle that draws the pattern','1 motor → rear-wheel drive + pen-lifting cam','Controls: Arduino, 6 V battery pack, limit switch','My role: Arduino code, chassis (with a teammate), wheels and tires','TPU tires for traction'],
   tools:['Autodesk Inventor','Arduino code','Chassis design','3D printing'],pattern:1,land:1,left:1,
   side:{i:'img/robot-final.jpg',cap:'The Final Vehicle',a:'The final drawing vehicle with a stacked Arduino and battery pack, a dragon-shaped cable holder and white TPU tires, sitting on its drawn line'},
   rows:[
@@ -448,10 +520,10 @@ const feats=[
     {i:'img/robot-cad-top.jpg',cap:'Top View',a:'Top-view CAD render of the vehicle',ar:'4/3'}]
   ],
   proto:{i:'img/robot-proto.jpg',a:'The first prototype of the drawing vehicle, longer, with the battery pack and Arduino laid out in a row',title:'Prototype',
-   text:'The cam profile was not accurate and the design was too long. We iterated by adjusting the cam profile and stacking the battery pack and Arduino to shorten the vehicle.'}},
- {tag:'Hands-on Build',meta:'McMaster Automotive Resource Centre · May – Aug 2026',title:'Building a cooling loop for a dyno test fixture',
+   text:['Cam profile wasn\'t accurate','Design was too long','Fix: refined the cam profile, stacked the battery pack and Arduino to shorten it']}},
+ {tag:'Hands-on Build',slug:'work-cooling-loop',name:'Dyno Cooling Loop',thumb:'img/cool-final.jpg',fit:'',meta:'McMaster Automotive Resource Centre · May – Aug 2026',title:'Building a cooling loop for a dyno test fixture',
   stats:[['93.75 kW','heat load'],['83 L/min','flow capacity']],
-  pts:['A pressurized cooling loop for a back-to-back dynamometer test fixture, sized for a 93.75 kW heat load and 83 L/min of flow.','I laid out the loop so it is easy to maintain and can be taken apart quickly if something goes wrong.','Cut and threaded the pipes and assembled the loop by hand, and designed mounts to secure the pipes to the test table.'],
+  pts:['Goal/Task: build a pressurized cooling loop for a back-to-back dyno test fixture','Sized for a 93.75 kW heat load and 83 L/min flow','Laid out for easy maintenance and quick teardown','Cut and threaded the pipe, assembled it by hand','Designed mounts securing the pipes to the test table'],
   tools:['Pipe cutting & threading','Mechanical assembly','Mount design'],land:1,
   media:[
    {i:'img/cool-final.jpg',cap:'The Installed Loop (Half of the Loop Mounted)',a:'The finished cooling loop mounted on a wall: black steel pipes, valves, a flow meter, pressure gauge and thermocouple, with the layout sketched in marker behind it'},
@@ -459,21 +531,32 @@ const feats=[
    {i:'img/cool-marking.jpg',cap:'Marking the Layout',a:'Hilary marking pipe positions against a layout drawn on the wall, with a level on the manifold',pos:'center 45%'}
   ],
   proto:{i:'img/cool-initial.jpg',a:'The first cooling loop layout assembled and laid out on the shop floor',title:'Initial Design',
-   text:'Our first layout was difficult to assemble. For the final version we added unions, so sections of the loop can be connected and taken apart easily for maintenance.'}},
- {tag:'Design in Action',meta:'Course design competition · Feb – Apr 2026',title:'Top Dog: an automatic pet food dispenser',
+   text:['First layout was hard to assemble','Fix: added unions so sections connect and come apart easily for maintenance']}},
+ {tag:'Course Competition',slug:'work-top-dog',name:'Top Dog',thumb:'img/topdog-final.jpg',fit:'',meta:'Course design competition · Feb – Apr 2026',title:'Top Dog: an automatic pet food dispenser',
   stats:[['Top 6','of 300+ teams']],
-  pts:['An automatic pet food dispenser designed for people with low dexterity. A large button mounts on the wall: one press and the motor turns a paddle wheel that dispenses a portion of food.','I handled the CAD, as well as the Arduino code and wiring for the button and servo.','Magnetic fasteners let the housing come apart easily for cleaning. The housing was 3D printed in PLA and TPU, with the geometry tuned for a jam-free dispensing path.','Presented to clients and industry leaders at the First Year Engineering Design Showcase.'],
+  pts:['Goal/Task: build something to make daily life easier for our client, who has rheumatoid arthritis','Discovery: after talking with him, we learned that feeding his dog was a daily struggle','One press of a wall-mounted button → servo turns a paddle wheel → one portion of food','My role: CAD, Arduino code and wiring','Magnetic fasteners: easy for people with low dexterity to take the housing apart for cleaning','3D printed in PLA and TPU, tuned for jam-free dispensing','Selected from 300+ projects to present at the First Year Engineering Design Showcase'],
   tools:['Autodesk Inventor','Arduino code & wiring','3D printing'],
+  mind:{title:'Mapping the problem',img:'img/topdog-mindmap.jpg',alt:'Hand-drawn mind map: improving the dog’s feeding process, with branches for constraints, delivery mechanisms, loading, maintenance and accessibility',center:'Improve Rosie’s feeding process',sub:'Rosie is our client’s dog',
+   branches:[
+    ['Constraints','tl',[['No BPA'],['Tip-stable: add weights to the base']]],
+    ['Delivery mechanisms','tr',[['Downward spiral'],['Wheel with serving-size pockets',1],['Circular wheel on the motor']]],
+    ['','r',[['Need to consider how the client would load the mechanism with food']]],
+    ['Maintenance','bl',[['Able to be cleaned in a dishwasher: heat-resistant material'],['Easy to take out parts that need cleaning',1]]],
+    ['Accessible','br',[['Voice control'],['Infrared remote with button'],['Capacitive touch sensor'],['No sharp edges',1,'sharp'],['Big elevated button',1]]]
+   ]},
+  matrix:{title:'Choosing the control',text:['3 control options, 3 weighted criteria','Winner: the large wall-mounted button, hardest to trigger by accident'],
+   opts:['Large Button (on wall)','Remote (on his wheelchair)','Voice Control'],
+   rows:[['Fast to use',3,[2,5,3]],['No accidental activation',4,[5,2,1]],['Low cost',2,[4,3,2]]]},
+  notes:[{title:'Preventing jams',img:'img/topdog-wheel-cad.jpg',imgA:'CAD render of the six-pocket dispensing wheel',img2:'img/topdog-wheel.jpg',img2A:'The printed paddle wheel in its teal housing, with black TPU inserts on each paddle tip',text:['Goal: stop food from jamming the dispensing wheel','Fix: TPU inserts on the paddle tips sweep the inside of the wheel cleanly']}],
   media:[
    {v:'media/topdog-demo.mp4',poster:'media/topdog-demo.jpg',cap:'Press to Dispense',a:'Video of a hand pressing the wall button and the dispenser releasing food into a dish',tall:1},
    {i:'img/topdog-final.jpg',cap:'The Finished Dispenser',a:'The teal and blue Top Dog dispenser with a clear hopper of food, a dog logo display, and the large Top Dog push button'},
    {i:'img/topdog-circuit.jpg',cap:'Electronic Prototyping',a:'An Arduino Uno on a breadboard wired to a push button and a continuous-rotation servo'},
-   {i:'img/topdog-wheel.jpg',cap:'Paddle Wheel',a:'An orange six-spoke paddle wheel inside the teal housing below the food chute, with magnets around the rim'},
    {i:'img/topdog-showcase.jpg',cap:'Showcase Day',a:'Hilary and three teammates standing beside the McMaster First Year Engineering Design Showcase banner',pos:'center 62%'}
   ]},
- {tag:'Design in Action',meta:'Team design project · Quanser Q-Arm',title:'An adaptive end-effector for a robot arm',
+ {tag:'Course Project',slug:'work-end-effector',name:'Q-Arm End-Effector',thumb:'img/qarm-print.jpg',fit:'',meta:'Team design project · Quanser Q-Arm',title:'An adaptive end-effector for a robot arm',
   stats:[],
-  pts:['The task: design an end-effector for a Quanser Q-Arm that could pick up objects of different shapes and sizes and place them in a packaging area.','I was in charge of the CAD. A rack-and-pinion mechanism drives the two arms open and closed, and a ball-and-socket joint at each contact pad lets the grip adjust to the contact angle.','We filled the pads with air-dry clay for extra friction, and coded the arm in Python.'],
+  pts:['Goal/Task: pick up objects of different shapes and sizes and place them in a “packaging area”','My role: CAD','Rack and pinion opens and closes the arms','Ball-and-socket pads tilt to match the contact angle','Air-dry clay pads add friction; arm coded in Python'],
   tools:['Autodesk Inventor (parts & assemblies)','Python','3D printing'],
   media:[
    {v:'media/qarm-demo.mp4',poster:'media/qarm-demo.jpg',cap:'The Q-Arm sorting objects (sped up 4×)',a:'Video of the robot arm picking up a sponge, bottle and chess piece and placing them in a basket',tall:1},
@@ -481,24 +564,39 @@ const feats=[
    {i:'img/ball-socket.jpg',cap:'Ball-and-socket contact pad',a:'CAD render of a round contact pad on a ball-and-socket joint'},
    {i:'img/qarm-print.jpg',sq:1,cap:'The printed end-effector, clay-filled pads',a:'3D-printed gripper with a blue pinion gear, orange rack and two round pads'}
   ],
+  matrix:{title:'Choosing the pad material',text:['4 pad materials, 4 weighted criteria','Winner: air-dry clay (67): light, cheap, easy to mould into the pad'],
+   opts:['Air-Dry Clay','Rubber Pads','Double-Sided Tape','TPU Print'],
+   rows:[['Longevity',3,[4,4,2,5]],['Low Mass',3,[5,2,5,2]],['Cost-Friendly',4,[5,3,5,3]],['Feasibility',5,[4,2,4,3]]]},
+  notes:[
+   {title:'Tuning the ball-and-socket',text:['Round 1: too tight, pad needed too much force to rotate','Round 2: too loose, pad reacted unpredictably to force','Final: clearance tuned between the two, pads adapt smoothly']},
+   {title:'Next steps',text:['Add a flange so the gear can\'t slide along the motor shaft','Lubricate friction points in the housing and socket (e.g. Vaseline)']}
+  ],
   proto:{i:'img/qarm-proto1.jpg',a:'First prototype of the gripper with long zig-zag arms, a blue pinion and a black rack',
    title:'Prototype',
-   text:"We tried zig-zag arms, hoping the shape would help the grip accommodate objects of different shapes, but it made no real difference and only added weight. The tolerances in the rack-and-pinion housing were also too tight, so friction kept the mechanism from moving smoothly. For the final design I shortened the arms to a single curve to cut weight and adjusted the clearance so everything runs freely."}}
+   text:['Zig-zag arms meant to fit different shapes: no real difference, only added weight','Rack-and-pinion housing too tight: friction stopped smooth motion','Fix: shorter single-curve arms, more clearance']}}
 ];
 const patternFig=()=>{const segs=[[12,0],[10,1],[10,0],[25,1],[34,2]];let d=0;
  const cells=segs.map(([len,on])=>{const c=`<div class="seg${on==1?' on':on==2?' gone':''}" style="flex:${len}"><span class="kind">${on==1?'line':on==2?'off the page →':'no line'}</span><i style="animation-delay:${d}s"></i><b>${len} cm</b></div>`;d+=len/45;return c}).join('');
  return `<figure class="pattern" role="img" aria-label="The required pattern: 12 cm with no line, 10 cm of line, 10 cm with no line, 25 cm of line, then 34 cm with no line as the vehicle drives off the page, 91 cm in total"><div class="track">${cells}</div><figcaption>The Pattern</figcaption></figure>`};
 const medium=m=>m.v?`<video src="${esc(m.v)}" poster="${esc(m.poster)}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(m.a)}"></video>`:`<img src="${esc(m.i)}" alt="${esc(m.a)}" loading="lazy"${m.pos?` style="object-position:${esc(m.pos)}"`:''}>`;
+const back='<div class="wrap backrow"><a class="back" href="#work">← All projects</a></div>';
+const pager=f=>{const i=feats.indexOf(f),pv=feats[(i+feats.length-1)%feats.length],nx=feats[(i+1)%feats.length];return `<nav class="wrap pager" aria-label="More projects"><a href="#${pv.slug}"><small>← Previous</small>${esc(pv.name)}</a><a href="#work" class="mid">All projects</a><a href="#${nx.slug}" class="nx"><small>Next →</small>${esc(nx.name)}</a></nav>`};
+const lab=t=>{const m=String(t).match(/^([^:]{2,14}):\s(.*)$/);return m?`<b>${esc(m[1])}:</b> ${esc(m[2])}`:esc(t)};
+const jots=x=>Array.isArray(x)?`<ul class="jots">${x.map(t=>`<li>${lab(t)}</li>`).join('')}</ul>`:`<p>${esc(x)}</p>`;
 const body=f=>`<div><p class="meta">${esc(f.meta)}</p><h3>${esc(f.title)}</h3>
  <div class="stats">${f.stats.map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><small>${esc(s)}</small></div>`).join('')}</div>
- <ul>${f.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+ <ul class="jots">${f.pts.map(p=>`<li>${lab(p)}</li>`).join('')}</ul>
  <ul class="tools">${f.tools.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`;
-document.getElementById('features').innerHTML=feats.map(f=>(f.media||f.rows)?`<article class="feat wide${f.land?' land':''}${f.left?' left':''}"><div class="wrap">
+document.getElementById('features').innerHTML=feats.map(f=>(f.media||f.rows)?`<article class="feat proj wide${f.land?' land':''}${f.left?' left':''}" id="${f.slug}">${back}<div class="wrap">
  <div class="fg"><div class="pic">${f.pattern?patternFig()+(f.side?`<figure class="side">${medium(f.side)}<div class="tag">${esc(f.tag)}</div><figcaption>${esc(f.side.cap)}</figcaption></figure>`:''):`<figure class="bigvid">${medium(f.media[0])}<figcaption>${esc(f.media[0].cap)}</figcaption></figure>`}${f.side?'':`<div class="tag">${esc(f.tag)}</div>`}</div>${body(f)}</div>
  ${(f.rows||[f.media.slice(1)]).map(r=>`<div class="trio${r.some(m=>m.st)?' stack':r.some(m=>m.fr)?' match':r.length==2?' duo':r.length==1?' solo':''}" style="--n:${r.length}">${r.map(m=>`<figure class="${m.fit?'fit':''}" style="${m.ar?`--ar:${m.ar};`:''}${m.fr?`flex:${m.fr}`:''}">${medium(m)}<figcaption>${esc(m.cap)}</figcaption></figure>`).join('')}</div>`).join('')}
- ${f.proto?`<div class="proto"><figure>${medium(f.proto)}</figure><div><h4>${esc(f.proto.title)}</h4><p>${esc(f.proto.text)}</p></div></div>`:''}
-</div></article>`:`<article class="feat"><div class="wrap fg">
- <div class="pic">${f.pattern?patternFig():f.img?`<figure class="one"><img src="${esc(f.img.src)}" alt="${esc(f.img.a)}" loading="lazy"><figcaption>${esc(f.img.cap)}</figcaption></figure>`:`<figure class="slot" style="margin:0"><span>${esc(f.pic)} goes here</span></figure>`}<div class="tag">${esc(f.tag)}</div></div>${body(f)}</div></article>`).join('');
+ ${f.proto?`<div class="proto"><figure>${medium(f.proto)}</figure><div><h4>${esc(f.proto.title)}</h4>${jots(f.proto.text)}</div></div>`:''}
+ ${f.mind?`<div class="mind"><h4>${esc(f.mind.title)}</h4><figure class="scan"><img src="${esc(f.mind.img)}" alt="${esc(f.mind.alt)}" loading="lazy"></figure></div>`:''}
+ ${f.matrix?(()=>{const m=f.matrix,tot=m.opts.map((_,k)=>m.rows.reduce((a,r)=>a+r[1]*r[2][k],0)),best=tot.indexOf(Math.max(...tot));return `<div class="matrix"><div class="mx-text"><h4>${esc(m.title)}</h4>${jots(m.text)}</div><div class="scroll"><table><thead><tr><th>Criteria</th><th class="n">Weight</th>${m.opts.map((o,k)=>`<th class="n${k===best?' win':''}">${esc(o)}</th>`).join('')}</tr></thead><tbody>${m.rows.map(r=>`<tr><th>${esc(r[0])}</th><td class="n wt">${r[1]}</td>${r[2].map((v,k)=>`<td class="n${k===best?' win':''}">${v}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><th>Weighted total</th><td></td>${tot.map((t,k)=>`<td class="n${k===best?' win':''}">${t}</td>`).join('')}</tr></tfoot></table></div></div>`})():''}
+ ${f.notes?`<div class="notes">${f.notes.map(n=>`<div class="${n.img?'withimg':''}">${n.img?`<div class="nimgs${n.img2?' two':''}"><img src="${esc(n.img)}" alt="${esc(n.imgA)}" loading="lazy">${n.img2?`<img src="${esc(n.img2)}" alt="${esc(n.img2A)}" loading="lazy">`:''}</div>`:''}<div><h4>${esc(n.title)}</h4>${jots(n.text)}</div></div>`).join('')}</div>`:''}
+</div>${pager(f)}</article>`:`<article class="feat proj" id="${f.slug}">${back}<div class="wrap fg">
+ <div class="pic">${f.pattern?patternFig():f.img?`<figure class="one"><img src="${esc(f.img.src)}" alt="${esc(f.img.a)}" loading="lazy"><figcaption>${esc(f.img.cap)}</figcaption></figure>`:`<figure class="slot" style="margin:0"><span>${esc(f.pic)} goes here</span></figure>`}<div class="tag">${esc(f.tag)}</div></div>${body(f)}</div>${pager(f)}</article>`).join('');
+document.getElementById('projects').innerHTML=feats.map((f,i)=>`<a class="card" href="#${f.slug}"><span class="cimg${f.fit?' fit':''}"><img src="${esc(f.thumb)}" alt="" loading="${i<3?'eager':'lazy'}"></span><span class="ctag">${esc(f.tag)}</span><span class="cmeta">${esc(f.meta)}</span><span class="cname">${esc(f.name)}</span><span class="ctitle">${esc(f.title.replace(/^Top Dog: a/,"A"))}</span><span class="cgo">Read the project →</span></a>`).join('');
 
 const shots=[
  ['kids-camera','Brother Bonding','Two kids at the skate park, one taking a photo',1],
@@ -558,7 +656,20 @@ document.getElementById('gearPath').setAttribute('d',d);
 
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video[autoplay]').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
 const ids=['cover','work','off-hours','resume'];
-const show=()=>{const h=location.hash.slice(1);const id=ids.includes(h)?h:'cover';
+const drawMaps=()=>document.querySelectorAll('.mmap').forEach(mp=>{const sv=mp.querySelector('.mlines');if(!mp.offsetParent||getComputedStyle(sv).display==='none')return;
+ const R=mp.getBoundingClientRect(),box=e=>{const r=e.getBoundingClientRect();return{x:r.left-R.left,y:r.top-R.top,w:r.width,h:r.height,cx:r.left-R.left+r.width/2,cy:r.top-R.top+r.height/2}};
+ const c=box(mp.querySelector('.mcore'));let d='';
+ mp.querySelectorAll('.mbr').forEach(b=>{const o=box(b);const tx=o.x+o.w/2<c.cx?o.x+o.w:o.x;const ty=b.classList.contains('p-r')?o.cy:(o.cy<c.cy?o.y+o.h:o.y);d+=`<line x1="${c.cx}" y1="${c.cy}" x2="${tx}" y2="${ty}" marker-end="url(#mh)"/>`});
+ const sh=mp.querySelector('[data-k=sharp]'),tl=mp.querySelector('.p-tl');
+ if(sh&&tl){const a=box(sh),t=box(tl),H=R.height;const sx=a.x+box(sh.closest('.mbr')).x-a.x-6,sy=a.cy;const ex=t.x-6,ey=t.y+t.h*.6;
+  d+=`<path d="M${sx} ${sy} C ${sx-120} ${H-10}, ${-40} ${H}, ${-30} ${ey+80} S ${ex-30} ${ey}, ${ex} ${ey}" marker-end="url(#mh)"/>`}
+ sv.innerHTML=`<defs><marker id="mh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1D1D1B"/></marker></defs>`+d});
+new ResizeObserver(drawMaps).observe(document.body);
+const slugs=feats.map(f=>f.slug);
+const show=()=>{const h=location.hash.slice(1);const pj=slugs.includes(h)?h:'';const id=pj?'work':ids.includes(h)?h:'cover';
+ document.getElementById('work').classList.toggle('detail',!!pj);document.querySelector('#work .workhead').hidden=!!pj;
+ requestAnimationFrame(drawMaps);
+ document.querySelectorAll('.proj').forEach(a=>{const on=a.id===pj;a.classList.toggle('on',on);a.querySelectorAll('video').forEach(v=>{if(on){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{})}else v.pause()})});
  ids.forEach(x=>document.getElementById(x).classList.toggle('on',x===id));
  document.querySelectorAll('.nav a').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(h){window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0))}};
