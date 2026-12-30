@@ -271,7 +271,7 @@ p{margin:0 0 1em}
 .nimgs.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.nimgs.two img{aspect-ratio:3/4;object-fit:cover}.nimgs.two img:first-child{object-fit:contain}
 @media(min-width:601px){.notes>div.withimg:has(.two){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
 @media(max-width:600px){.notes>div.withimg{grid-template-columns:1fr}}
-.jots{margin:0;padding:0;list-style:none}.jots li{position:relative;padding-left:22px;margin-bottom:8px;line-height:1.5}.jots li::before{content:'';position:absolute;left:2px;top:.62em;width:9px;height:9px;background:var(--tang);border:1.5px solid var(--ink);transform:rotate(45deg)}.jots b{font-weight:700}
+.jots{margin:0;padding:0;list-style:none}.jots li{position:relative;padding-left:22px;margin-bottom:8px;line-height:1.5}.jots li::before{content:'';position:absolute;left:2px;top:.62em;width:9px;height:9px;background:var(--tang);border:1.5px solid var(--ink);transform:rotate(45deg)}.jots b{font-weight:700}.jots.sub{margin-top:8px}.jots.sub li{margin-bottom:6px}.jots.sub li::before{width:6px;height:6px;top:.7em;left:3px;background:var(--paper)}
 @media(max-width:820px){.notes{grid-template-columns:1fr}}
 @media(min-width:821px){.feat.land .proto{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}.feat.land .proto img{aspect-ratio:auto;transform:rotate(-1deg)}
 @media(max-width:820px){.feat.wide .fg{grid-template-columns:1fr}.feat.wide .fg>.pic{order:0}.bigvid video{height:auto;width:100%;max-height:none}.trio{grid-template-columns:1fr 1fr!important}.trio figure:last-child:nth-child(odd){grid-column:1/-1}.proto{grid-template-columns:1fr}}
@@ -505,11 +505,11 @@ document.getElementById('skills').innerHTML=skills.map(([t,d])=>`<dt>${esc(t)}</
 const feats=[
  {tag:'Team build',slug:'work-gearbox',name:'EV Gearbox',thumb:'img/gearbox-kisssoft.jpg',fit:'contain',meta:'McMaster EcoCAR · Aug 2026 – present',title:'A clean-sheet gearbox for an EV motor swap',
   stats:[['340 N·m','rated torque'],['20,000','RPM rated'],['SF 1.45','tooth root safety'],['SH 1.03','pitting safety'],['2.2','scuffing safety'],['90 °C','oil temperature']],
-  pts:['Goal/Task: design a clean-sheet rear-drive gearbox for a Chevrolet Blazer EV motor swap','My role: gear geometry and bearing selection in KISSsoft','Met every safety factor above','Now: Ansys FEA on gear and housing stress and deflection'],
+  pts:['Goal/Task: design a clean-sheet rear-drive gearbox for a Chevrolet Blazer EV motor swap',['My role:',['Optimized gear geometry in KISSsoft','Prepared the CAD for FEA, learning Siemens NX on a tight timeline','Added chamfers and screw holes for the differential','Identified the spline geometry and recreated it in CAD']],'Met every safety factor above','Now: sent out for manufacturing'],
   tools:['Siemens NX','KISSsoft','Ansys FEA'],pic:'Gearbox CAD render',img:{src:'img/gearbox-kisssoft.jpg',cap:'The Gearbox in KISSsoft (Work in Progress)',a:'KISSsoft model of the two-stage helical gearbox: blue helical gears on shafts with yellow bearings'}},
  {tag:'Course Project',slug:'work-drawing-vehicle',name:'Drawing Vehicle',thumb:'img/robot-final.jpg',fit:'',meta:'Course design project · Sept – Dec 2026',title:'A drawing vehicle built light and compact',
   stats:[['1 motor','drives the wheels and the cam rotation']],
-  pts:['Goal/Task: build the lightest, most compact vehicle that draws the pattern','1 motor → rear-wheel drive + pen-lifting cam','Controls: Arduino, 6 V battery pack, limit switch','My role: Arduino code, chassis (with a teammate), wheels and tires','TPU tires for traction'],
+  pts:['Goal/Task: build the lightest, most compact vehicle that draws the pattern',['My role:',['Wrote the Arduino code','Co-designed the chassis with a teammate','Designed the wheels and TPU tires for traction']],'1 motor → rear-wheel drive + pen-lifting cam','Controls: Arduino, 6 V battery pack, limit switch'],
   tools:['Autodesk Inventor','Arduino code','Chassis design','3D printing'],pattern:1,land:1,left:1,
   side:{i:'img/robot-final.jpg',cap:'The Final Vehicle',a:'The final drawing vehicle with a stacked Arduino and battery pack, a dragon-shaped cable holder and white TPU tires, sitting on its drawn line'},
   rows:[
@@ -523,7 +523,7 @@ const feats=[
    text:['Cam profile wasn\'t accurate','Design was too long','Fix: refined the cam profile, stacked the battery pack and Arduino to shorten it']}},
  {tag:'Hands-on Build',slug:'work-cooling-loop',name:'Dyno Cooling Loop',thumb:'img/cool-final.jpg',fit:'',meta:'McMaster Automotive Resource Centre · May – Aug 2026',title:'Building a cooling loop for a dyno test fixture',
   stats:[['93.75 kW','heat load'],['83 L/min','flow capacity']],
-  pts:['Goal/Task: build a pressurized cooling loop for a back-to-back dyno test fixture','Sized for a 93.75 kW heat load and 83 L/min flow','Laid out for easy maintenance and quick teardown','Cut and threaded the pipe, assembled it by hand','Designed mounts securing the pipes to the test table'],
+  pts:['Goal/Task: build a pressurized cooling loop for a back-to-back dyno test fixture',['My role:',['Cut and threaded the pipe and assembled the loop by hand','Helped rework the layout with unions for easy maintenance and quick teardown','Designed the mounts securing the pipes to the test table']],'Sized for a 93.75 kW heat load and 83 L/min flow'],
   tools:['Pipe cutting & threading','Mechanical assembly','Mount design'],land:1,
   media:[
    {i:'img/cool-final.jpg',cap:'The Installed Loop (Half of the Loop Mounted)',a:'The finished cooling loop mounted on a wall: black steel pipes, valves, a flow meter, pressure gauge and thermocouple, with the layout sketched in marker behind it'},
@@ -534,7 +534,7 @@ const feats=[
    text:['First layout was hard to assemble','Fix: added unions so sections connect and come apart easily for maintenance']}},
  {tag:'Course Competition',slug:'work-top-dog',name:'Top Dog',thumb:'img/topdog-final.jpg',fit:'',meta:'Course design competition · Feb – Apr 2026',title:'Top Dog: an automatic pet food dispenser',
   stats:[['Top 6','of 300+ teams']],
-  pts:['Goal/Task: build something to make daily life easier for our client, who has rheumatoid arthritis','Discovery: after talking with him, we learned that feeding his dog was a daily struggle','One press of a wall-mounted button → servo turns a paddle wheel → one portion of food','My role: CAD, Arduino code and wiring','Magnetic fasteners: easy for people with low dexterity to take the housing apart for cleaning','3D printed in PLA and TPU, tuned for jam-free dispensing','Selected from 300+ projects to present at the First Year Engineering Design Showcase'],
+  pts:['Goal/Task: build something to make daily life easier for our client, who has rheumatoid arthritis','Discovery: after talking with him, we learned that feeding his dog was a daily struggle',['My role:',['Modelled the design in CAD','Wrote the Arduino code for the button and servo','Wired the electronics']],'One press of a wall-mounted button → servo turns a paddle wheel → one portion of food','Magnetic fasteners: easy for people with low dexterity to take the housing apart for cleaning','3D printed in PLA and TPU, tuned for jam-free dispensing','Selected from 300+ projects to present at the First Year Engineering Design Showcase'],
   tools:['Autodesk Inventor','Arduino code & wiring','3D printing'],
   mind:{title:'Mapping the problem',img:'img/topdog-mindmap.jpg',alt:'Hand-drawn mind map: improving the dog’s feeding process, with branches for constraints, delivery mechanisms, loading, maintenance and accessibility',center:'Improve Rosie’s feeding process',sub:'Rosie is our client’s dog',
    branches:[
@@ -556,7 +556,7 @@ const feats=[
   ]},
  {tag:'Course Project',slug:'work-end-effector',name:'Q-Arm End-Effector',thumb:'img/qarm-print.jpg',fit:'',meta:'Team design project · Quanser Q-Arm',title:'An adaptive end-effector for a robot arm',
   stats:[],
-  pts:['Goal/Task: pick up objects of different shapes and sizes and place them in a “packaging area”','My role: CAD','Rack and pinion opens and closes the arms','Ball-and-socket pads tilt to match the contact angle','Air-dry clay pads add friction; arm coded in Python'],
+  pts:['Goal/Task: pick up objects of different shapes and sizes and place them in a “packaging area”',['My role:',['Designed the end-effector in CAD']],'Rack and pinion opens and closes the arms','Ball-and-socket pads tilt to match the contact angle','Air-dry clay pads add friction; arm coded in Python'],
   tools:['Autodesk Inventor (parts & assemblies)','Python','3D printing'],
   media:[
    {v:'media/qarm-demo.mp4',poster:'media/qarm-demo.jpg',cap:'The Q-Arm sorting objects (sped up 4×)',a:'Video of the robot arm picking up a sponge, bottle and chess piece and placing them in a basket',tall:1},
@@ -585,7 +585,7 @@ const lab=t=>{const m=String(t).match(/^([^:]{2,14}):\s(.*)$/);return m?`<b>${es
 const jots=x=>Array.isArray(x)?`<ul class="jots">${x.map(t=>`<li>${lab(t)}</li>`).join('')}</ul>`:`<p>${esc(x)}</p>`;
 const body=f=>`<div><p class="meta">${esc(f.meta)}</p><h3>${esc(f.title)}</h3>
  <div class="stats">${f.stats.map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><small>${esc(s)}</small></div>`).join('')}</div>
- <ul class="jots">${f.pts.map(p=>`<li>${lab(p)}</li>`).join('')}</ul>
+ <ul class="jots">${f.pts.map(p=>Array.isArray(p)?`<li><b>${esc(p[0])}</b><ul class="jots sub">${p[1].map(q=>`<li>${lab(q)}</li>`).join('')}</ul></li>`:`<li>${lab(p)}</li>`).join('')}</ul>
  <ul class="tools">${f.tools.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`;
 document.getElementById('features').innerHTML=feats.map(f=>(f.media||f.rows)?`<article class="feat proj wide${f.land?' land':''}${f.left?' left':''}" id="${f.slug}">${back}<div class="wrap">
  <div class="fg"><div class="pic">${f.pattern?patternFig()+(f.side?`<figure class="side">${medium(f.side)}<div class="tag">${esc(f.tag)}</div><figcaption>${esc(f.side.cap)}</figcaption></figure>`:''):`<figure class="bigvid">${medium(f.media[0])}<figcaption>${esc(f.media[0].cap)}</figcaption></figure>`}${f.side?'':`<div class="tag">${esc(f.tag)}</div>`}</div>${body(f)}</div>
